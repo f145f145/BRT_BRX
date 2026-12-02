@@ -333,5 +333,10 @@ namespace BRX.Communication
         }
 
         #endregion
+
+        public void Cleanup()
+        {
+            Messenger.Default.Unregister(this);
+        }
     }
 }

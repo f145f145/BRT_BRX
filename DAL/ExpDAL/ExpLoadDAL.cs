@@ -83,6 +83,11 @@ namespace BRX.DAL.ExpDAL
                 if (checkExistA10Row == null)
                 {
                     DBDataSet.A10检测试验参数Row defA10Row = A10Table.FindBy试验编号("DefaultExp");
+                    if (defA10Row == null)
+                    {
+                        MessageBox.Show("未找到默认试验参数 DefaultExp，无法新建试验。", "错误提示");
+                        return;
+                    }
                     DBDataSet.A10检测试验参数Row newA10Row = A10Table.NewA10检测试验参数Row();
                     newA10Row.ItemArray = (object[])defA10Row.ItemArray.Clone();
                     newA10Row.试验编号 = loadExpNo;

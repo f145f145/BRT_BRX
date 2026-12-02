@@ -711,6 +711,11 @@ namespace BRX.Model.Exp
             RaisePropertyChanged(() => IsCompleted);
         }
 
+        public void Cleanup()
+        {
+            Messenger.Default.Unregister(this);
+        }
+
         #endregion
     }
 

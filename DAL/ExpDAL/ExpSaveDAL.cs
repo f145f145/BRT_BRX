@@ -29,7 +29,7 @@ namespace BRX.DAL.ExpDAL
         /// </summary>
         private void SaveA10()
         {
-            string saveExpNo = ExpBRXDQ.ExpNO.Clone().ToString();
+            string saveExpNo = (ExpBRXDQ.ExpNO ?? "").Clone().ToString();
 
             if ((saveExpNo == null) || (saveExpNo == string.Empty))
             {
@@ -44,6 +44,11 @@ namespace BRX.DAL.ExpDAL
                 if (checkExistA10Row == null)
                 {
                     DBDataSet.A10检测试验参数Row defA10Row = A10Table.FindBy试验编号("DefaultExp");
+                    if (defA10Row == null)
+                    {
+                        MessageBox.Show("未找到默认试验参数 DefaultExp，无法新建试验。", "错误提示");
+                        return;
+                    }
                     DBDataSet.A10检测试验参数Row newA10Row = A10Table.NewA10检测试验参数Row();
                     newA10Row.ItemArray = (object[])defA10Row.ItemArray.Clone();
                     newA10Row.试验编号 = saveExpNo;
@@ -112,7 +117,7 @@ namespace BRX.DAL.ExpDAL
         /// </summary>
         private void SaveB11()
         {
-            string saveExpNo = ExpBRXDQ.ExpNO.Clone().ToString();
+            string saveExpNo = (ExpBRXDQ.ExpNO ?? "").Clone().ToString();
 
             if ((saveExpNo == null) || (saveExpNo == string.Empty))
             {
@@ -189,7 +194,7 @@ namespace BRX.DAL.ExpDAL
         /// </summary>
         private void SaveB12()
         {
-            string saveExpNo = ExpBRXDQ.ExpNO.Clone().ToString();
+            string saveExpNo = (ExpBRXDQ.ExpNO ?? "").Clone().ToString();
 
             if ((saveExpNo == null) || (saveExpNo == string.Empty))
             {
@@ -265,7 +270,7 @@ namespace BRX.DAL.ExpDAL
         /// </summary>
         private void SaveB13()
         {
-            string saveExpNo = ExpBRXDQ.ExpNO.Clone().ToString();
+            string saveExpNo = (ExpBRXDQ.ExpNO ?? "").Clone().ToString();
 
             if ((saveExpNo == null) || (saveExpNo == string.Empty))
             {
@@ -341,7 +346,7 @@ namespace BRX.DAL.ExpDAL
         /// </summary>
         private void SaveB14()
         {
-            string saveExpNo = ExpBRXDQ.ExpNO.Clone().ToString();
+            string saveExpNo = (ExpBRXDQ.ExpNO ?? "").Clone().ToString();
 
             if ((saveExpNo == null) || (saveExpNo == string.Empty))
             {
@@ -417,7 +422,7 @@ namespace BRX.DAL.ExpDAL
         /// </summary>
         private void SaveB15()
         {
-            string saveExpNo = ExpBRXDQ.ExpNO.Clone().ToString();
+            string saveExpNo = (ExpBRXDQ.ExpNO ?? "").Clone().ToString();
 
             if ((saveExpNo == null) || (saveExpNo == string.Empty))
             {

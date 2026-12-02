@@ -159,6 +159,7 @@ namespace BRX.View
         /// <param name="msgWindow"></param>
         private void NewWinCreatedMessage(Window msgWindow)
         {
+            if (msgWindow == null) return;
             if (!ChildWindowList.Exists(o => o.Name == msgWindow.Name))
             {
                 ChildWindowList.Add(msgWindow);
@@ -436,37 +437,48 @@ namespace BRX.View
         /// 试验完成弹窗消息回调
         /// </summary>
         /// <param name="msg"></param>
-        private async void ExpEndedMessage(int msg)
+        private void ExpEndedMessage(int msg)
         {
-            string strShown;
-            if (msg < 0)
-                strShown = "试验已结束，请称量残余、碎落的试样，将重量输入试验参数后保存、重新计算！";
-            else
+            _ = ExpEndedMessageAsync(msg);
+        }
+
+        private async Task ExpEndedMessageAsync(int msg)
+        {
+            try
             {
-                strShown = "上一个试样检测已结束，已自动进行" + msg + "号试样的检测。请尽快称量残余、碎落的试样后并手动记录（所有试验结束后再统一输入），请尽快将底部的残渣收集盘装回！！！";
+                string strShown;
+                if (msg < 0)
+                    strShown = "试验已结束，请称量残余、碎落的试样，将重量输入试验参数后保存、重新计算！";
+                else
+                {
+                    strShown = "上一个试样检测已结束，已自动进行" + msg + "号试样的检测。请尽快称量残余、碎落的试样后并手动记录（所有试验结束后再统一输入），请尽快将底部的残渣收集盘装回！！！";
+                }
+
+                var mySettings = new MetroDialogSettings()
+                {
+                    AffirmativeButtonText = "确认",
+                    NegativeButtonText = "",
+                    FirstAuxiliaryButtonText = "",
+                    ColorScheme = MetroDialogColorScheme.Accented,
+                    DialogMessageFontSize = 24,
+                    DialogTitleFontSize = 36
+                };
+
+                //播放语音
+                if (msg < 0)
+                    Messenger.Default.Send<int>(0, "PlaySoundMessage");
+                else
+                    Messenger.Default.Send<int>(msg, "PlaySoundMessage");
+
+                await this.ShowMessageAsync("重要提示：", strShown, MessageDialogStyle.Affirmative, mySettings);
+
+                //停止语音
+                Messenger.Default.Send<int>(-1, "PlaySoundMessage");
             }
-
-            var mySettings = new MetroDialogSettings()
+            catch (Exception ex)
             {
-                AffirmativeButtonText = "确认",
-                NegativeButtonText = "",
-                FirstAuxiliaryButtonText = "",
-                ColorScheme = MetroDialogColorScheme.Accented,
-                DialogMessageFontSize = 24,
-                DialogTitleFontSize = 36
-            };
-
-            //播放语音
-            if (msg < 0)
-                Messenger.Default.Send<int>(0, "PlaySoundMessage");
-            else
-                Messenger.Default.Send<int>(msg, "PlaySoundMessage");
-
-            await this.ShowMessageAsync("重要提示：", strShown, MessageDialogStyle.Affirmative, mySettings);
-
-            //停止语音
-            Messenger.Default.Send<int>(-1, "PlaySoundMessage");
-
+                MessageBox.Show(ex.ToString());
+            }
         }
 
 
@@ -480,18 +492,30 @@ namespace BRX.View
         /// 弹窗消息回调
         /// </summary>
         /// <param name="msg"></param>
-        private async void PopMessage(string msg)
+        private void PopMessage(string msg)
         {
-            var mySettings = new MetroDialogSettings()
+            _ = PopMessageAsync(msg);
+        }
+
+        private async Task PopMessageAsync(string msg)
+        {
+            try
             {
-                AffirmativeButtonText = "确认",
-                NegativeButtonText = "",
-                FirstAuxiliaryButtonText = "",
-                ColorScheme = MetroDialogColorScheme.Accented,
-                DialogMessageFontSize = 24,
-                DialogTitleFontSize = 36
-            };
-            await this.ShowMessageAsync("重要提示：", msg, MessageDialogStyle.Affirmative, mySettings);
+                var mySettings = new MetroDialogSettings()
+                {
+                    AffirmativeButtonText = "确认",
+                    NegativeButtonText = "",
+                    FirstAuxiliaryButtonText = "",
+                    ColorScheme = MetroDialogColorScheme.Accented,
+                    DialogMessageFontSize = 24,
+                    DialogTitleFontSize = 36
+                };
+                await this.ShowMessageAsync("重要提示：", msg, MessageDialogStyle.Affirmative, mySettings);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.ToString());
+            }
         }
 
         #endregion

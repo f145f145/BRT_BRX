@@ -58,7 +58,8 @@ namespace BRX.ViewModel
         
         public static void Cleanup()
         {
-            // TODO Clear the ViewModels
+            foreach (var vm in SimpleIoc.Default.GetAllCreatedInstances<MainViewModel>())
+                vm.Cleanup();
         }
     }
 }

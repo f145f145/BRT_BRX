@@ -30,6 +30,7 @@ using static BRX.Model.Enums.Enums;
 using Color = System.Drawing.Color;
 using ChartModel;
 using System.Windows.Threading;
+using System.Threading.Tasks;
 using System.Collections.Generic;
 using Microsoft.Research.DynamicDataDisplay.DataSources;
 using System.Media;
@@ -85,9 +86,9 @@ namespace BRX.ViewModel
             //通讯初始化
             Communication = new Comm(Dev);
 
-            A10TableAdapter.Fill(ExpBRXTable);
             //试验列表已更新
             Messenger.Default.Register<DBDataSet.A10检测试验参数DataTable>(this, "ExpBRXTableChanged", ExpBRXTableChanged);
+            _ = LoadExpBRXTableAsync();
 
 
             //绘图数据初始化，绘图定时器初始化
@@ -98,6 +99,20 @@ namespace BRX.ViewModel
 
             //注册管理员登录消息
             Messenger.Default.Register<string>(this, "AdminLogginMessage", AdminLogginMessage);
+        }
+
+        private async Task LoadExpBRXTableAsync()
+        {
+            try
+            {
+                var table = new BRX.DBDataSet.A10检测试验参数DataTable();
+                await Task.Run(() => A10TableAdapter.Fill(table));
+                Messenger.Default.Send<BRX.DBDataSet.A10检测试验参数DataTable>(table, "ExpBRXTableChanged");
+            }
+            catch (Exception ex)
+            {
+                Messenger.Default.Send(ex.ToString(), "PopMessage");
+            }
         }
 
         #region 装置、试验、通讯、数据读写属性
@@ -347,7 +362,7 @@ namespace BRX.ViewModel
             get { return _selectedExpNOStr_BRX; }
             set
             {
-                _selectedExpNOStr_BRX = value;
+                _selectedExpNOStr_BRX = value ?? "";
                 RaisePropertyChanged(() => SelectedExpNOStr_BRX);
             }
         }
@@ -871,22 +886,22 @@ namespace BRX.ViewModel
                 if (i == 4602)      //保存温控PID设置
                 {
                     SetPIDParam();
-                    var task = System.Windows.Application.Current.Dispatcher.BeginInvoke(new Action(() =>
+                    var task = System.Windows.Application.Current?.Dispatcher?.BeginInvoke(new Action(() =>
                     {
                         Messenger.Default.Send<string>("SaveDevSettings", "DevDataRWMessage");
                     }
                     ));
-                    task.Completed += new EventHandler(Task_Completed);
+                    if (task != null) task.Completed += new EventHandler(Task_Completed);
 
                 }
                 if (i == 4502)      //载入温控PID设置
                 {
-                    var task = System.Windows.Application.Current.Dispatcher.BeginInvoke(new Action(() =>
+                    var task = System.Windows.Application.Current?.Dispatcher?.BeginInvoke(new Action(() =>
                     {
                         Messenger.Default.Send<string>("LoadDevSettings", "DevDataRWMessage");
                     }
                     ));
-                    task.Completed += new EventHandler(Task_Completed);
+                    if (task != null) task.Completed += new EventHandler(Task_Completed);
 
                     LoadPIDParam();
                 }
@@ -894,22 +909,22 @@ namespace BRX.ViewModel
                 if (i == 4603)      //保存功率PID设置
                 {
                     SetPIDParamPower();
-                    var task = System.Windows.Application.Current.Dispatcher.BeginInvoke(new Action(() =>
+                    var task = System.Windows.Application.Current?.Dispatcher?.BeginInvoke(new Action(() =>
                     {
                         Messenger.Default.Send<string>("SaveDevSettings", "DevDataRWMessage");
                     }
                     ));
-                    task.Completed += new EventHandler(Task_Completed);
+                    if (task != null) task.Completed += new EventHandler(Task_Completed);
 
                 }
                 if (i == 4503)      //载入功率PID设置
                 {
-                    var task = System.Windows.Application.Current.Dispatcher.BeginInvoke(new Action(() =>
+                    var task = System.Windows.Application.Current?.Dispatcher?.BeginInvoke(new Action(() =>
                     {
                         Messenger.Default.Send<string>("LoadDevSettings", "DevDataRWMessage");
                     }
                     ));
-                    task.Completed += new EventHandler(Task_Completed);
+                    if (task != null) task.Completed += new EventHandler(Task_Completed);
 
                     LoadPIDParamPower();
                 }
@@ -928,7 +943,7 @@ namespace BRX.ViewModel
                 //计算测试试验数据
                 if (i == 3301)
                 {
-                    var task = System.Windows.Application.Current.Dispatcher.BeginInvoke(new Action(() =>
+                    var task = System.Windows.Application.Current?.Dispatcher?.BeginInvoke(new Action(() =>
                     {
                         Messenger.Default.Send<string>("ExpBRXData", "CalcExpDataMessage");
                     }));
@@ -971,23 +986,23 @@ namespace BRX.ViewModel
                 //保存
                 if (i == 8299)
                 {
-                    var task1 = System.Windows.Application.Current.Dispatcher.BeginInvoke(new Action(() =>
+                    var task1 = System.Windows.Application.Current?.Dispatcher?.BeginInvoke(new Action(() =>
                     {
                         Messenger.Default.Send<string>("SaveDevSettings", "DevDataRWMessage");
                     }
                     ));
-                    task1.Completed += new EventHandler(Task_Completed);
+                    if (task1 != null) task1.Completed += new EventHandler(Task_Completed);
                 }
 
                 //取消修改（重新载入）
                 if (i == 8199)
                 {
-                    var task1 = System.Windows.Application.Current.Dispatcher.BeginInvoke(new Action(() =>
+                    var task1 = System.Windows.Application.Current?.Dispatcher?.BeginInvoke(new Action(() =>
                     {
                         Messenger.Default.Send<string>("LoadDevSettings", "DevDataRWMessage");
                     }
                     ));
-                    task1.Completed += new EventHandler(Task_Completed);
+                    if (task1 != null) task1.Completed += new EventHandler(Task_Completed);
                 }
 
                 //一键调零，质量流量检测
@@ -2594,6 +2609,7 @@ namespace BRX.ViewModel
         /// <param name="msgWindow"></param>
         private void WindowCreatedMessage(Window msgWindow)
         {
+            if (msgWindow == null) return;
             if (msgWindow.Name == WinNames.BRXWinName)
             {
                 IsExpBRXWinUsable = true;
@@ -2675,5 +2691,23 @@ namespace BRX.ViewModel
         {
         }
 
+
+        public override void Cleanup()
+        {
+            base.Cleanup();
+
+            if (Dev != null) Messenger.Default.Unregister(Dev);
+            ExpBRXDQ?.Cleanup();
+            ExpForView?.Cleanup();
+            SpForCopy?.Cleanup();
+            WallCalDQ?.Cleanup();
+            CenterCalDQ?.Cleanup();
+            DevDAL?.Cleanup();
+            ExpDAL?.Cleanup();
+            RepDAL?.Cleanup();
+            Communication?.Cleanup();
+            BLL?.Cleanup();
+            CalViewModel?.Cleanup();
+        }
     }
 }

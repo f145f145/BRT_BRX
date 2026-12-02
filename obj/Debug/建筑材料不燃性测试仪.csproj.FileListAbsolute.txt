@@ -553,3 +553,12 @@ D:\Code\BRT\BRT_BRX\obj\Debug\建筑材料不燃性测试仪.csproj.CoreCompileI
 D:\Code\BRT\BRT_BRX\obj\Debug\建筑材料不燃性测试仪.csproj.Up2Date
 D:\Code\BRT\BRT_BRX\obj\Debug\BRX.exe
 D:\Code\BRT\BRT_BRX\obj\Debug\BRX.pdb
+D:\Code\BRT\BRT_BRX\bin\Debug\Authorize.dll
+D:\Code\BRT\BRT_BRX\bin\Debug\ChartModel.dll
+D:\Code\BRT\BRT_BRX\bin\Debug\CtrlMethod.dll
+D:\Code\BRT\BRT_BRX\bin\Debug\Authorize.pdb
+D:\Code\BRT\BRT_BRX\bin\Debug\Authorize.dll.config
+D:\Code\BRT\BRT_BRX\bin\Debug\ChartModel.pdb
+D:\Code\BRT\BRT_BRX\bin\Debug\ChartModel.dll.config
+D:\Code\BRT\BRT_BRX\bin\Debug\CtrlMethod.pdb
+D:\Code\BRT\BRT_BRX\bin\Debug\CtrlMethod.dll.config

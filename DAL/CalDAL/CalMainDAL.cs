@@ -436,6 +436,7 @@ namespace BRX.DAL.CalDAL
         /// <param name="msg">被复制试验编号和新试验编号</param>
         private void CopyWallCalMessage(string[] msg)
         {
+            if (msg == null || msg.Length < 2) return;
             string oldExpName = msg[0];
             string newExpName = msg[1];
             if (CopyWallCal(oldExpName, newExpName,false))
@@ -539,6 +540,7 @@ namespace BRX.DAL.CalDAL
         /// <param name="msg">被复制试验编号和新试验编号</param>
         private void CopyCenterCalMessage(string[] msg)
         {
+            if (msg == null || msg.Length < 2) return;
             string oldExpName = msg[0];
             string newExpName = msg[1];
             if (CopyCenterCal(oldExpName, newExpName, false))
@@ -613,5 +615,10 @@ namespace BRX.DAL.CalDAL
             CenterCalPointRecReset(heightNO);
         }
         #endregion
+
+        public void Cleanup()
+        {
+            Messenger.Default.Unregister(this);
+        }
     }
 }

@@ -189,5 +189,10 @@ namespace BRX.DAL.CalRepDAL
             }
 
         }
+
+        public void Cleanup()
+        {
+            Messenger.Default.Unregister(this);
+        }
     }
 }

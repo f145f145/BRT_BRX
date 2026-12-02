@@ -72,6 +72,11 @@ namespace BRX.DAL.DevDAL
                 if (checkExistC01Row == null)
                 {
                     DevDBDataSet.C01装置信息Row defDevC01Row = C01Table.FindBy配置编号("DefaultSetting");
+                    if (defDevC01Row == null)
+                    {
+                        MessageBox.Show("未找到默认装置参数 DefaultSetting，无法新建配置。", "错误提示");
+                        return;
+                    }
                     DevDBDataSet.C01装置信息Row newDevC01Row = C01Table.NewC01装置信息Row();
                     newDevC01Row.ItemArray = (object[])defDevC01Row.ItemArray.Clone();
                     newDevC01Row.配置编号 = tempSettingsNO;

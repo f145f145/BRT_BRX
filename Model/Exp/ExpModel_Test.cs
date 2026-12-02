@@ -45,7 +45,7 @@ namespace BRX.Model.Exp
             }
             set
             {
-                _expNO = value;
+                _expNO = value ?? "";
                 RaisePropertyChanged(() => ExpNO);
             }
         }
@@ -725,6 +725,12 @@ namespace BRX.Model.Exp
                 return TestStage.TestEnd_Stage;
 
             return TestStage.Wait_Stage;
+        }
+
+
+        public void Cleanup()
+        {
+            Messenger.Default.Unregister(this);
         }
     }
 }

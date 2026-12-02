@@ -30,6 +30,27 @@ namespace BRX.DAL.CalRepDAL
 {
     public partial class CalRepDAL : ObservableObject
     {
+        private static ISheet GetSheetSafe(IWorkbook workbook, int sheetIndex)
+        {
+            if (workbook == null || sheetIndex < 0 || sheetIndex >= workbook.NumberOfSheets)
+                return null;
+            return workbook.GetSheetAt(sheetIndex);
+        }
+
+        private static IRow GetOrCreateRow(ISheet sheet, int rowIndex)
+        {
+            if (sheet == null || rowIndex < 0)
+                return null;
+            return sheet.GetRow(rowIndex) ?? sheet.CreateRow(rowIndex);
+        }
+
+        private static ICell GetOrCreateCell(IRow row, int cellIndex)
+        {
+            if (row == null || cellIndex < 0)
+                return null;
+            return row.GetCell(cellIndex) ?? row.CreateCell(cellIndex);
+        }
+
         /// <summary>
         /// 保存炉壁校准报告
         /// </summary>
@@ -84,138 +105,139 @@ namespace BRX.DAL.CalRepDAL
             try
             {
                 int sheetIndex = iWorkbookRPT.GetSheetIndex("校准报告");
-                ISheet sht0 = iWorkbookRPT.GetSheetAt(sheetIndex);
+                ISheet sht0 = GetSheetSafe(iWorkbookRPT, sheetIndex);
+                if (sht0 == null) return;
 
                 //单位名头
-                HSSFRow row = (HSSFRow)sht0.GetRow(0);
-                HSSFCell cell = (HSSFCell)row.GetCell(0);
+                IRow row = (IRow)GetOrCreateRow(sht0,0);
+                ICell cell = (ICell)GetOrCreateCell(row,0);
                 cell.SetCellValue(Dev.CoName);
                 //校准编号
-                row = (HSSFRow)sht0.GetRow(2);
-                cell = (HSSFCell)row.GetCell(3);
+                row = (IRow)GetOrCreateRow(sht0,2);
+                cell = (ICell)GetOrCreateCell(row,3);
                 cell.SetCellValue(WallCalDQ.RepNO);
                 //校准日期
-                cell = (HSSFCell)row.GetCell(27);
+                cell = (ICell)GetOrCreateCell(row,27);
                 cell.SetCellValue(WallCalDQ.CreatTime.ToLongDateString());
 
 
-                row = (HSSFRow)sht0.GetRow(6);
+                row = (IRow)GetOrCreateRow(sht0,6);
                 //T1a
-                cell = (HSSFCell)row.GetCell(6);
+                cell = (ICell)GetOrCreateCell(row,6);
                 cell.SetCellValue(WallCalDQ.WallCalPointsList[0].T1);
                 //T1b
-                cell = (HSSFCell)row.GetCell(12);
+                cell = (ICell)GetOrCreateCell(row,12);
                 cell.SetCellValue(WallCalDQ.WallCalPointsList[1].T1);
                 //T1c
-                cell = (HSSFCell)row.GetCell(18);
+                cell = (ICell)GetOrCreateCell(row,18);
                 cell.SetCellValue(WallCalDQ.WallCalPointsList[2].T1);
 
-                row = (HSSFRow)sht0.GetRow(7);
+                row = (IRow)GetOrCreateRow(sht0,7);
                 //T2a
-                cell = (HSSFCell)row.GetCell(6);
+                cell = (ICell)GetOrCreateCell(row,6);
                 cell.SetCellValue(WallCalDQ.WallCalPointsList[0].T2);
                 //T2b
-                cell = (HSSFCell)row.GetCell(12);
+                cell = (ICell)GetOrCreateCell(row,12);
                 cell.SetCellValue(WallCalDQ.WallCalPointsList[1].T2);
                 //T2c
-                cell = (HSSFCell)row.GetCell(18);
+                cell = (ICell)GetOrCreateCell(row,18);
                 cell.SetCellValue(WallCalDQ.WallCalPointsList[2].T2);
 
-                row = (HSSFRow)sht0.GetRow(8);
+                row = (IRow)GetOrCreateRow(sht0,8);
                 //T3a
-                cell = (HSSFCell)row.GetCell(6);
+                cell = (ICell)GetOrCreateCell(row,6);
                 cell.SetCellValue(WallCalDQ.WallCalPointsList[0].T3);
                 //T3b
-                cell = (HSSFCell)row.GetCell(12);
+                cell = (ICell)GetOrCreateCell(row,12);
                 cell.SetCellValue(WallCalDQ.WallCalPointsList[1].T3);
                 //T3c
-                cell = (HSSFCell)row.GetCell(18);
+                cell = (ICell)GetOrCreateCell(row,18);
                 cell.SetCellValue(WallCalDQ.WallCalPointsList[2].T3);
 
-                row = (HSSFRow)sht0.GetRow(12);
+                row = (IRow)GetOrCreateRow(sht0,12);
                 //炉内1a
-                cell = (HSSFCell)row.GetCell(6);
+                cell = (ICell)GetOrCreateCell(row,6);
                 cell.SetCellValue(WallCalDQ.WallCalPointsList[0].Tf1);
                 //炉内1b
-                cell = (HSSFCell)row.GetCell(12);
+                cell = (ICell)GetOrCreateCell(row,12);
                 cell.SetCellValue(WallCalDQ.WallCalPointsList[1].Tf1);
                 //炉内1c
-                cell = (HSSFCell)row.GetCell(18);
+                cell = (ICell)GetOrCreateCell(row,18);
                 cell.SetCellValue(WallCalDQ.WallCalPointsList[2].Tf1);
 
-                row = (HSSFRow)sht0.GetRow(13);
+                row = (IRow)GetOrCreateRow(sht0,13);
                 //炉内1a
-                cell = (HSSFCell)row.GetCell(6);
+                cell = (ICell)GetOrCreateCell(row,6);
                 cell.SetCellValue(WallCalDQ.WallCalPointsList[0].Tf2);
                 //炉内1b
-                cell = (HSSFCell)row.GetCell(12);
+                cell = (ICell)GetOrCreateCell(row,12);
                 cell.SetCellValue(WallCalDQ.WallCalPointsList[1].Tf2);
                 //炉内1c
-                cell = (HSSFCell)row.GetCell(18);
+                cell = (ICell)GetOrCreateCell(row,18);
                 cell.SetCellValue(WallCalDQ.WallCalPointsList[2].Tf2);
 
                 //Tavg_axis1
-                row = (HSSFRow)sht0.GetRow(6);
-                cell = (HSSFCell)row.GetCell(24);
+                row = (IRow)GetOrCreateRow(sht0,6);
+                cell = (ICell)GetOrCreateCell(row,24);
                 cell.SetCellValue(WallCalDQ.Tavg_axis1);
                 //Tavg_axis2
-                row = (HSSFRow)sht0.GetRow(7);
-                cell = (HSSFCell)row.GetCell(24);
+                row = (IRow)GetOrCreateRow(sht0,7);
+                cell = (ICell)GetOrCreateCell(row,24);
                 cell.SetCellValue(WallCalDQ.Tavg_axis2);
                 //Tavg_axis3
-                row = (HSSFRow)sht0.GetRow(8);
-                cell = (HSSFCell)row.GetCell(24);
+                row = (IRow)GetOrCreateRow(sht0,8);
+                cell = (ICell)GetOrCreateCell(row,24);
                 cell.SetCellValue(WallCalDQ.Tavg_axis3);
                 //Tdev_axis1
-                row = (HSSFRow)sht0.GetRow(6);
-                cell = (HSSFCell)row.GetCell(30);
+                row = (IRow)GetOrCreateRow(sht0,6);
+                cell = (ICell)GetOrCreateCell(row,30);
                 cell.SetCellValue(WallCalDQ.Tdev_axis1);
                 //Tdev_axis2
-                row = (HSSFRow)sht0.GetRow(7);
-                cell = (HSSFCell)row.GetCell(30);
+                row = (IRow)GetOrCreateRow(sht0,7);
+                cell = (ICell)GetOrCreateCell(row,30);
                 cell.SetCellValue(WallCalDQ.Tdev_axis2);
                 //Tdev_axis3
-                row = (HSSFRow)sht0.GetRow(8);
-                cell = (HSSFCell)row.GetCell(30);
+                row = (IRow)GetOrCreateRow(sht0,8);
+                cell = (ICell)GetOrCreateCell(row,30);
                 cell.SetCellValue(WallCalDQ.Tdev_axis3);
                 //Tavg_dev_axis
-                row = (HSSFRow)sht0.GetRow(6);
-                cell = (HSSFCell)row.GetCell(36);
+                row = (IRow)GetOrCreateRow(sht0,6);
+                cell = (ICell)GetOrCreateCell(row,36);
                 cell.SetCellValue(WallCalDQ.Tavg_dev_axis);
 
-                row = (HSSFRow)sht0.GetRow(9);
+                row = (IRow)GetOrCreateRow(sht0,9);
                 //Tavg_levela
-                cell = (HSSFCell)row.GetCell(6);
+                cell = (ICell)GetOrCreateCell(row,6);
                 cell.SetCellValue(WallCalDQ.Tavg_levela);
                 //Tavg_levelb
-                cell = (HSSFCell)row.GetCell(12);
+                cell = (ICell)GetOrCreateCell(row,12);
                 cell.SetCellValue(WallCalDQ.Tavg_levelb);
                 //Tavg_levelc
-                cell = (HSSFCell)row.GetCell(18);
+                cell = (ICell)GetOrCreateCell(row,18);
                 cell.SetCellValue(WallCalDQ.Tavg_levelc);
-                row = (HSSFRow)sht0.GetRow(10);
+                row = (IRow)GetOrCreateRow(sht0,10);
                 //Tdev_levela
-                cell = (HSSFCell)row.GetCell(6);
+                cell = (ICell)GetOrCreateCell(row,6);
                 cell.SetCellValue(WallCalDQ.Tdev_levela);
                 //Tdev_levelb
-                cell = (HSSFCell)row.GetCell(12);
+                cell = (ICell)GetOrCreateCell(row,12);
                 cell.SetCellValue(WallCalDQ.Tdev_levelb);
                 //Tdev_levelc
-                cell = (HSSFCell)row.GetCell(18);
+                cell = (ICell)GetOrCreateCell(row,18);
                 cell.SetCellValue(WallCalDQ.Tdev_levelc);
                 //Tavg_dev_level
-                row = (HSSFRow)sht0.GetRow(11);
-                cell = (HSSFCell)row.GetCell(12);
+                row = (IRow)GetOrCreateRow(sht0,11);
+                cell = (ICell)GetOrCreateCell(row,12);
                 cell.SetCellValue(WallCalDQ.Tavg_dev_level);
 
                 //Tavg
-                row = (HSSFRow)sht0.GetRow(14);
-                cell = (HSSFCell)row.GetCell(12);
+                row = (IRow)GetOrCreateRow(sht0,14);
+                cell = (ICell)GetOrCreateCell(row,12);
                 cell.SetCellValue(WallCalDQ.Tavg);
 
                 //评定结果
-                row = (HSSFRow)sht0.GetRow(9);
-                cell = (HSSFCell)row.GetCell(30);
+                row = (IRow)GetOrCreateRow(sht0,9);
+                cell = (ICell)GetOrCreateCell(row,30);
 
                 cell.SetCellValue(WallCalDQ.Result);
 
@@ -302,266 +324,267 @@ namespace BRX.DAL.CalRepDAL
             try
             {
                 int sheetIndex = iWorkbookRPT.GetSheetIndex("校准报告");
-                ISheet sht0 = iWorkbookRPT.GetSheetAt(sheetIndex);
+                ISheet sht0 = GetSheetSafe(iWorkbookRPT, sheetIndex);
+                if (sht0 == null) return;
 
                 //单位名头
-                HSSFRow row = (HSSFRow)sht0.GetRow(0);
-                HSSFCell cell = (HSSFCell)row.GetCell(0);
+                IRow row = (IRow)GetOrCreateRow(sht0,0);
+                ICell cell = (ICell)GetOrCreateCell(row,0);
                 cell.SetCellValue(Dev.CoName);
                 //校准编号
-                row = (HSSFRow)sht0.GetRow(2);
-                cell = (HSSFCell)row.GetCell(2);
+                row = (IRow)GetOrCreateRow(sht0,2);
+                cell = (ICell)GetOrCreateCell(row,2);
                 cell.SetCellValue(CenterCalDQ.RepNO);
                 //校准日期
-                cell = (HSSFCell)row.GetCell(14);
+                cell = (ICell)GetOrCreateCell(row,14);
                 cell.SetCellValue(CenterCalDQ.CreatTime.ToLongDateString());
               
                 //校准数据清单
                 //平均值
                 for (int i = CenterCalDQ.TAvgList.Count-1; i >=0; i--)
                 {
-                    row = (HSSFRow)sht0.GetRow(19-i);
-                    cell = (HSSFCell)row.GetCell(14);
+                    row = (IRow)GetOrCreateRow(sht0,19-i);
+                    cell = (ICell)GetOrCreateCell(row,14);
                     cell.SetCellValue(CenterCalDQ.TAvgList[i]);
                 }
                 //145mm下
-                row = (HSSFRow)sht0.GetRow(5);
-                cell = (HSSFCell)row.GetCell(2);    //T1
+                row = (IRow)GetOrCreateRow(sht0,5);
+                cell = (ICell)GetOrCreateCell(row,2);    //T1
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[23].Tf1);
-                cell = (HSSFCell)row.GetCell(6);    //T2
+                cell = (ICell)GetOrCreateCell(row,6);    //T2
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[23].Tf2);
-                cell = (HSSFCell)row.GetCell(10);    //Tfc
+                cell = (ICell)GetOrCreateCell(row,10);    //Tfc
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[23].Tfc);
                 //145mm上
-                cell = (HSSFCell)row.GetCell(4);    //T1
+                cell = (ICell)GetOrCreateCell(row,4);    //T1
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[22].Tf1);
-                cell = (HSSFCell)row.GetCell(8);    //T2
+                cell = (ICell)GetOrCreateCell(row,8);    //T2
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[22].Tf2);
-                cell = (HSSFCell)row.GetCell(12);    //Tfc
+                cell = (ICell)GetOrCreateCell(row,12);    //Tfc
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[22].Tfc);
 
                 //135mm下
-                row = (HSSFRow)sht0.GetRow(6);
-                cell = (HSSFCell)row.GetCell(2);    //T1
+                row = (IRow)GetOrCreateRow(sht0,6);
+                cell = (ICell)GetOrCreateCell(row,2);    //T1
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[24].Tf1);
-                cell = (HSSFCell)row.GetCell(6);    //T2
+                cell = (ICell)GetOrCreateCell(row,6);    //T2
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[24].Tf2);
-                cell = (HSSFCell)row.GetCell(10);    //Tfc
+                cell = (ICell)GetOrCreateCell(row,10);    //Tfc
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[24].Tfc);
                 //135mm上
-                cell = (HSSFCell)row.GetCell(4);    //T1
+                cell = (ICell)GetOrCreateCell(row,4);    //T1
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[21].Tf1);
-                cell = (HSSFCell)row.GetCell(8);    //T2
+                cell = (ICell)GetOrCreateCell(row,8);    //T2
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[21].Tf2);
-                cell = (HSSFCell)row.GetCell(12);    //Tfc
+                cell = (ICell)GetOrCreateCell(row,12);    //Tfc
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[21].Tfc);
 
                 //125mm下
-                row = (HSSFRow)sht0.GetRow(7);
-                cell = (HSSFCell)row.GetCell(2);    //T1
+                row = (IRow)GetOrCreateRow(sht0,7);
+                cell = (ICell)GetOrCreateCell(row,2);    //T1
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[25].Tf1);
-                cell = (HSSFCell)row.GetCell(6);    //T2
+                cell = (ICell)GetOrCreateCell(row,6);    //T2
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[25].Tf2);
-                cell = (HSSFCell)row.GetCell(10);    //Tfc
+                cell = (ICell)GetOrCreateCell(row,10);    //Tfc
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[25].Tfc);
                 //125mm上
-                cell = (HSSFCell)row.GetCell(4);    //T1
+                cell = (ICell)GetOrCreateCell(row,4);    //T1
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[20].Tf1);
-                cell = (HSSFCell)row.GetCell(8);    //T2
+                cell = (ICell)GetOrCreateCell(row,8);    //T2
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[20].Tf2);
-                cell = (HSSFCell)row.GetCell(12);    //Tfc
+                cell = (ICell)GetOrCreateCell(row,12);    //Tfc
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[20].Tfc);
 
                 //115mm下
-                row = (HSSFRow)sht0.GetRow(8);
-                cell = (HSSFCell)row.GetCell(2);    //T1
+                row = (IRow)GetOrCreateRow(sht0,8);
+                cell = (ICell)GetOrCreateCell(row,2);    //T1
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[26].Tf1);
-                cell = (HSSFCell)row.GetCell(6);    //T2
+                cell = (ICell)GetOrCreateCell(row,6);    //T2
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[26].Tf2);
-                cell = (HSSFCell)row.GetCell(10);    //Tfc
+                cell = (ICell)GetOrCreateCell(row,10);    //Tfc
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[26].Tfc);
                 //115mm上
-                cell = (HSSFCell)row.GetCell(4);    //T1
+                cell = (ICell)GetOrCreateCell(row,4);    //T1
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[19].Tf1);
-                cell = (HSSFCell)row.GetCell(8);    //T2
+                cell = (ICell)GetOrCreateCell(row,8);    //T2
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[19].Tf2);
-                cell = (HSSFCell)row.GetCell(12);    //Tfc
+                cell = (ICell)GetOrCreateCell(row,12);    //Tfc
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[19].Tfc);
 
                 //105mm下
-                row = (HSSFRow)sht0.GetRow(9);
-                cell = (HSSFCell)row.GetCell(2);    //T1
+                row = (IRow)GetOrCreateRow(sht0,9);
+                cell = (ICell)GetOrCreateCell(row,2);    //T1
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[27].Tf1);
-                cell = (HSSFCell)row.GetCell(6);    //T2
+                cell = (ICell)GetOrCreateCell(row,6);    //T2
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[27].Tf2);
-                cell = (HSSFCell)row.GetCell(10);    //Tfc
+                cell = (ICell)GetOrCreateCell(row,10);    //Tfc
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[27].Tfc);
                 //105mm上
-                cell = (HSSFCell)row.GetCell(4);    //T1
+                cell = (ICell)GetOrCreateCell(row,4);    //T1
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[18].Tf1);
-                cell = (HSSFCell)row.GetCell(8);    //T2
+                cell = (ICell)GetOrCreateCell(row,8);    //T2
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[18].Tf2);
-                cell = (HSSFCell)row.GetCell(12);    //Tfc
+                cell = (ICell)GetOrCreateCell(row,12);    //Tfc
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[18].Tfc);
 
                 //95mm下
-                row = (HSSFRow)sht0.GetRow(10);
-                cell = (HSSFCell)row.GetCell(2);    //T1
+                row = (IRow)GetOrCreateRow(sht0,10);
+                cell = (ICell)GetOrCreateCell(row,2);    //T1
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[28].Tf1);
-                cell = (HSSFCell)row.GetCell(6);    //T2
+                cell = (ICell)GetOrCreateCell(row,6);    //T2
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[28].Tf2);
-                cell = (HSSFCell)row.GetCell(10);    //Tfc
+                cell = (ICell)GetOrCreateCell(row,10);    //Tfc
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[28].Tfc);
                 //95mm上
-                cell = (HSSFCell)row.GetCell(4);    //T1
+                cell = (ICell)GetOrCreateCell(row,4);    //T1
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[17].Tf1);
-                cell = (HSSFCell)row.GetCell(8);    //T2
+                cell = (ICell)GetOrCreateCell(row,8);    //T2
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[17].Tf2);
-                cell = (HSSFCell)row.GetCell(12);    //Tfc
+                cell = (ICell)GetOrCreateCell(row,12);    //Tfc
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[17].Tfc);
 
                 //85mm下
-                row = (HSSFRow)sht0.GetRow(11);
-                cell = (HSSFCell)row.GetCell(2);    //T1
+                row = (IRow)GetOrCreateRow(sht0,11);
+                cell = (ICell)GetOrCreateCell(row,2);    //T1
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[29].Tf1);
-                cell = (HSSFCell)row.GetCell(6);    //T2
+                cell = (ICell)GetOrCreateCell(row,6);    //T2
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[29].Tf2);
-                cell = (HSSFCell)row.GetCell(10);    //Tfc
+                cell = (ICell)GetOrCreateCell(row,10);    //Tfc
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[29].Tfc);
                 //85mm上
-                cell = (HSSFCell)row.GetCell(4);    //T1
+                cell = (ICell)GetOrCreateCell(row,4);    //T1
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[16].Tf1);
-                cell = (HSSFCell)row.GetCell(8);    //T2
+                cell = (ICell)GetOrCreateCell(row,8);    //T2
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[16].Tf2);
-                cell = (HSSFCell)row.GetCell(12);    //Tfc
+                cell = (ICell)GetOrCreateCell(row,12);    //Tfc
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[16].Tfc);
 
                 //75mm下
-                row = (HSSFRow)sht0.GetRow(12);
-                cell = (HSSFCell)row.GetCell(2);    //T1
+                row = (IRow)GetOrCreateRow(sht0,12);
+                cell = (ICell)GetOrCreateCell(row,2);    //T1
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[0].Tf1);
-                cell = (HSSFCell)row.GetCell(6);    //T2
+                cell = (ICell)GetOrCreateCell(row,6);    //T2
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[0].Tf2);
-                cell = (HSSFCell)row.GetCell(10);    //Tfc
+                cell = (ICell)GetOrCreateCell(row,10);    //Tfc
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[0].Tfc);
                 //75mm上
-                cell = (HSSFCell)row.GetCell(4);    //T1
+                cell = (ICell)GetOrCreateCell(row,4);    //T1
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[15].Tf1);
-                cell = (HSSFCell)row.GetCell(8);    //T2
+                cell = (ICell)GetOrCreateCell(row,8);    //T2
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[15].Tf2);
-                cell = (HSSFCell)row.GetCell(12);    //Tfc
+                cell = (ICell)GetOrCreateCell(row,12);    //Tfc
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[15].Tfc);
 
                 //65mm下
-                row = (HSSFRow)sht0.GetRow(13);
-                cell = (HSSFCell)row.GetCell(2);    //T1
+                row = (IRow)GetOrCreateRow(sht0,13);
+                cell = (ICell)GetOrCreateCell(row,2);    //T1
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[1].Tf1);
-                cell = (HSSFCell)row.GetCell(6);    //T2
+                cell = (ICell)GetOrCreateCell(row,6);    //T2
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[1].Tf2);
-                cell = (HSSFCell)row.GetCell(10);    //Tfc
+                cell = (ICell)GetOrCreateCell(row,10);    //Tfc
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[1].Tfc);
                 //65mm上
-                cell = (HSSFCell)row.GetCell(4);    //T1
+                cell = (ICell)GetOrCreateCell(row,4);    //T1
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[14].Tf1);
-                cell = (HSSFCell)row.GetCell(8);    //T2
+                cell = (ICell)GetOrCreateCell(row,8);    //T2
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[14].Tf2);
-                cell = (HSSFCell)row.GetCell(12);    //Tfc
+                cell = (ICell)GetOrCreateCell(row,12);    //Tfc
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[14].Tfc);
 
                 //55mm下
-                row = (HSSFRow)sht0.GetRow(14);
-                cell = (HSSFCell)row.GetCell(2);    //T1
+                row = (IRow)GetOrCreateRow(sht0,14);
+                cell = (ICell)GetOrCreateCell(row,2);    //T1
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[2].Tf1);
-                cell = (HSSFCell)row.GetCell(6);    //T2
+                cell = (ICell)GetOrCreateCell(row,6);    //T2
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[2].Tf2);
-                cell = (HSSFCell)row.GetCell(10);    //Tfc
+                cell = (ICell)GetOrCreateCell(row,10);    //Tfc
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[2].Tfc);
                 //55mm上
-                cell = (HSSFCell)row.GetCell(4);    //T1
+                cell = (ICell)GetOrCreateCell(row,4);    //T1
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[13].Tf1);
-                cell = (HSSFCell)row.GetCell(8);    //T2
+                cell = (ICell)GetOrCreateCell(row,8);    //T2
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[13].Tf2);
-                cell = (HSSFCell)row.GetCell(12);    //Tfc
+                cell = (ICell)GetOrCreateCell(row,12);    //Tfc
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[13].Tfc);
 
                 //45mm下
-                row = (HSSFRow)sht0.GetRow(15);
-                cell = (HSSFCell)row.GetCell(2);    //T1
+                row = (IRow)GetOrCreateRow(sht0,15);
+                cell = (ICell)GetOrCreateCell(row,2);    //T1
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[3].Tf1);
-                cell = (HSSFCell)row.GetCell(6);    //T2
+                cell = (ICell)GetOrCreateCell(row,6);    //T2
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[3].Tf2);
-                cell = (HSSFCell)row.GetCell(10);    //Tfc
+                cell = (ICell)GetOrCreateCell(row,10);    //Tfc
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[3].Tfc);
                 //45mm上
-                cell = (HSSFCell)row.GetCell(4);    //T1
+                cell = (ICell)GetOrCreateCell(row,4);    //T1
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[12].Tf1);
-                cell = (HSSFCell)row.GetCell(8);    //T2
+                cell = (ICell)GetOrCreateCell(row,8);    //T2
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[12].Tf2);
-                cell = (HSSFCell)row.GetCell(12);    //Tfc
+                cell = (ICell)GetOrCreateCell(row,12);    //Tfc
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[12].Tfc);
 
                 //35mm下
-                row = (HSSFRow)sht0.GetRow(16);
-                cell = (HSSFCell)row.GetCell(2);    //T1
+                row = (IRow)GetOrCreateRow(sht0,16);
+                cell = (ICell)GetOrCreateCell(row,2);    //T1
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[4].Tf1);
-                cell = (HSSFCell)row.GetCell(6);    //T2
+                cell = (ICell)GetOrCreateCell(row,6);    //T2
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[4].Tf2);
-                cell = (HSSFCell)row.GetCell(10);    //Tfc
+                cell = (ICell)GetOrCreateCell(row,10);    //Tfc
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[4].Tfc);
                 //35mm上
-                cell = (HSSFCell)row.GetCell(4);    //T1
+                cell = (ICell)GetOrCreateCell(row,4);    //T1
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[11].Tf1);
-                cell = (HSSFCell)row.GetCell(8);    //T2
+                cell = (ICell)GetOrCreateCell(row,8);    //T2
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[11].Tf2);
-                cell = (HSSFCell)row.GetCell(12);    //Tfc
+                cell = (ICell)GetOrCreateCell(row,12);    //Tfc
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[11].Tfc);
 
                 //25mm下
-                row = (HSSFRow)sht0.GetRow(17);
-                cell = (HSSFCell)row.GetCell(2);    //T1
+                row = (IRow)GetOrCreateRow(sht0,17);
+                cell = (ICell)GetOrCreateCell(row,2);    //T1
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[5].Tf1);
-                cell = (HSSFCell)row.GetCell(6);    //T2
+                cell = (ICell)GetOrCreateCell(row,6);    //T2
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[5].Tf2);
-                cell = (HSSFCell)row.GetCell(10);    //Tfc
+                cell = (ICell)GetOrCreateCell(row,10);    //Tfc
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[5].Tfc);
                 //25mm上
-                cell = (HSSFCell)row.GetCell(4);    //T1
+                cell = (ICell)GetOrCreateCell(row,4);    //T1
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[10].Tf1);
-                cell = (HSSFCell)row.GetCell(8);    //T2
+                cell = (ICell)GetOrCreateCell(row,8);    //T2
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[10].Tf2);
-                cell = (HSSFCell)row.GetCell(12);    //Tfc
+                cell = (ICell)GetOrCreateCell(row,12);    //Tfc
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[10].Tfc);
 
                 //15mm下
-                row = (HSSFRow)sht0.GetRow(18);
-                cell = (HSSFCell)row.GetCell(2);    //T1
+                row = (IRow)GetOrCreateRow(sht0,18);
+                cell = (ICell)GetOrCreateCell(row,2);    //T1
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[6].Tf1);
-                cell = (HSSFCell)row.GetCell(6);    //T2
+                cell = (ICell)GetOrCreateCell(row,6);    //T2
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[6].Tf2);
-                cell = (HSSFCell)row.GetCell(10);    //Tfc
+                cell = (ICell)GetOrCreateCell(row,10);    //Tfc
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[6].Tfc);
                 //15mm上
-                cell = (HSSFCell)row.GetCell(4);    //T1
+                cell = (ICell)GetOrCreateCell(row,4);    //T1
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[9].Tf1);
-                cell = (HSSFCell)row.GetCell(8);    //T2
+                cell = (ICell)GetOrCreateCell(row,8);    //T2
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[9].Tf2);
-                cell = (HSSFCell)row.GetCell(12);    //Tfc
+                cell = (ICell)GetOrCreateCell(row,12);    //Tfc
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[9].Tfc);
 
                 //5mm下
-                row = (HSSFRow)sht0.GetRow(19);
-                cell = (HSSFCell)row.GetCell(2);    //T1
+                row = (IRow)GetOrCreateRow(sht0,19);
+                cell = (ICell)GetOrCreateCell(row,2);    //T1
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[7].Tf1);
-                cell = (HSSFCell)row.GetCell(6);    //T2
+                cell = (ICell)GetOrCreateCell(row,6);    //T2
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[7].Tf2);
-                cell = (HSSFCell)row.GetCell(10);    //Tfc
+                cell = (ICell)GetOrCreateCell(row,10);    //Tfc
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[7].Tfc);
                 //5mm上
-                cell = (HSSFCell)row.GetCell(4);    //T1
+                cell = (ICell)GetOrCreateCell(row,4);    //T1
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[8].Tf1);
-                cell = (HSSFCell)row.GetCell(8);    //T2
+                cell = (ICell)GetOrCreateCell(row,8);    //T2
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[8].Tf2);
-                cell = (HSSFCell)row.GetCell(12);    //Tfc
+                cell = (ICell)GetOrCreateCell(row,12);    //Tfc
                 cell.SetCellValue(CenterCalDQ.CenterCalPointsList[8].Tfc);
 
                 sht0.ProtectSheet("12345678");//设置密码保护

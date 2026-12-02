@@ -829,6 +829,11 @@ namespace BRX.Model.Exp
             PointsQtyPerMin = 60 * 1000 / period_BLL;
             PointsQty10Min = 600 * 1000 / period_BLL;
         }
+
+        public void Cleanup()
+        {
+            Messenger.Default.Unregister(this);
+        }
     }
 
 

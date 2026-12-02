@@ -228,5 +228,10 @@ namespace BRX.Model.Dev
                 RaisePropertyChanged(() => PS);
             }
         }
+
+        public void Cleanup()
+        {
+            Messenger.Default.Unregister(this);
+        }
     }
 }

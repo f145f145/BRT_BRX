@@ -16,6 +16,8 @@
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
     <Deterministic>true</Deterministic>
     <IsWebBootstrapper>false</IsWebBootstrapper>
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
     <PublishUrl>publish\</PublishUrl>
     <Install>true</Install>
     <InstallFrom>Disk</InstallFrom>
@@ -30,8 +32,6 @@
     <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
     <UseApplicationTrust>false</UseApplicationTrust>
     <BootstrapperEnabled>true</BootstrapperEnabled>
-    <NuGetPackageImportStamp>
-    </NuGetPackageImportStamp>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <PlatformTarget>AnyCPU</PlatformTarget>
@@ -63,13 +63,13 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="Authorize">
-      <HintPath>..\..\Common\Authorize\bin\Release\Authorize.dll</HintPath>
+      <HintPath>..\Common\Authorize\bin\Release\Authorize.dll</HintPath>
     </Reference>
     <Reference Include="BouncyCastle.Crypto, Version=1.9.0.0, Culture=neutral, PublicKeyToken=0e99375e54769942, processorArchitecture=MSIL">
       <HintPath>packages\Portable.BouncyCastle.1.9.0\lib\net40\BouncyCastle.Crypto.dll</HintPath>
     </Reference>
     <Reference Include="ChartModel">
-      <HintPath>..\..\Common\ChartModel\bin\Debug\ChartModel.dll</HintPath>
+      <HintPath>..\Common\ChartModel\bin\Debug\ChartModel.dll</HintPath>
     </Reference>
     <Reference Include="CommonServiceLocator, Version=2.0.6.0, Culture=neutral, PublicKeyToken=489b6accfaf20ef0, processorArchitecture=MSIL">
       <HintPath>packages\CommonServiceLocator.2.0.6\lib\net47\CommonServiceLocator.dll</HintPath>
@@ -78,7 +78,7 @@
       <HintPath>packages\ControlzEx.5.0.1\lib\net462\ControlzEx.dll</HintPath>
     </Reference>
     <Reference Include="CtrlMethod">
-      <HintPath>..\..\Common\CtrlMethod\bin\Release\CtrlMethod.dll</HintPath>
+      <HintPath>..\Common\CtrlMethod\bin\Release\CtrlMethod.dll</HintPath>
     </Reference>
     <Reference Include="DynamicDataDisplay">
       <HintPath>.\DynamicDataDisplay.dll</HintPath>
@@ -245,6 +245,7 @@
     <Compile Include="Model\Exp\ExpModel_CalWall.cs" />
     <Compile Include="Model\Time.cs" />
     <Compile Include="Model\ValueCvt.cs" />
+    <Compile Include="Settings.cs" />
     <Compile Include="ViewModel\LoadingViewModel.cs" />
     <Compile Include="ViewModel\CalViewModel.cs" />
     <Compile Include="ViewModel\MainViewModel.cs" />

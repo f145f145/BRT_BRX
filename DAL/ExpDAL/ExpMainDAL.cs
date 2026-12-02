@@ -439,6 +439,7 @@ namespace BRX.DAL.ExpDAL
         /// <param name="msg">被复制试验编号和新试验编号</param>
         private void CopyExpBRXMessage(string[] msg)
         {
+            if (msg == null || msg.Length < 2) return;
             string oldExpName = msg[0];
             string newExpName = msg[1];
             if (CopyBRX(oldExpName, newExpName,false))
@@ -617,5 +618,10 @@ namespace BRX.DAL.ExpDAL
             }
         }
         #endregion
+
+        public void Cleanup()
+        {
+            Messenger.Default.Unregister(this);
+        }
     }
 }

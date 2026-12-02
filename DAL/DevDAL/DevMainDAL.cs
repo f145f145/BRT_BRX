@@ -590,5 +590,10 @@ namespace BRX.DAL.DevDAL
         }
 
         #endregion
+
+        public void Cleanup()
+        {
+            Messenger.Default.Unregister(this);
+        }
     }
 }

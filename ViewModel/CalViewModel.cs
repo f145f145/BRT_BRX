@@ -30,6 +30,7 @@ using BRX.Model.Enums;
 using Color = System.Drawing.Color;
 using ChartModel;
 using System.Windows.Threading;
+using System.Threading.Tasks;
 using System.Collections.Generic;
 using Microsoft.Research.DynamicDataDisplay.DataSources;
 using LiveCharts;
@@ -75,11 +76,10 @@ namespace BRX.ViewModel
 
             CenterCalDQ.Std = Dev.StdSelected;
 
-            A20TableAdapter.Fill(WallCalTable);
-            A30TableAdapter.Fill(CenterCalTable);
             //试验列表已更新
             Messenger.Default.Register<DBDataSet.A20炉壁温度校准试验参数DataTable>(this, "WallCalTableChanged", WallCalTableChanged);
             Messenger.Default.Register<DBDataSet.A30炉内温度校准试验参数DataTable>(this, "CenterCalTableChanged", CenterCalTableChanged);
+            _ = LoadCalTablesAsync();
             
 
             //绘图数据初始化，绘图定时器初始化
@@ -90,6 +90,26 @@ namespace BRX.ViewModel
 
             LivePloitInit();
             Messenger.Default.Register<string>(this, "CenterCalPointChanged", CenterCalPointChanged);
+        }
+
+        private async Task LoadCalTablesAsync()
+        {
+            try
+            {
+                var wallTable = new BRX.DBDataSet.A20炉壁温度校准试验参数DataTable();
+                var centerTable = new BRX.DBDataSet.A30炉内温度校准试验参数DataTable();
+                await Task.Run(() =>
+                {
+                    A20TableAdapter.Fill(wallTable);
+                    A30TableAdapter.Fill(centerTable);
+                });
+                Messenger.Default.Send<BRX.DBDataSet.A20炉壁温度校准试验参数DataTable>(wallTable, "WallCalTableChanged");
+                Messenger.Default.Send<BRX.DBDataSet.A30炉内温度校准试验参数DataTable>(centerTable, "CenterCalTableChanged");
+            }
+            catch (Exception ex)
+            {
+                Messenger.Default.Send(ex.ToString(), "PopMessage");
+            }
         }
 
         #region 装置、试验、数据读写属性
@@ -266,7 +286,7 @@ namespace BRX.ViewModel
             get { return _selectedNOStr_WallCal; }
             set
             {
-                _selectedNOStr_WallCal = value;
+                _selectedNOStr_WallCal = value ?? "";
                 RaisePropertyChanged(() => SelectedNOStr_WallCal);
             }
         }
@@ -283,7 +303,7 @@ namespace BRX.ViewModel
             get { return _selectedNOStr_CenterCal; }
             set
             {
-                _selectedNOStr_CenterCal = value;
+                _selectedNOStr_CenterCal = value ?? "";
                 RaisePropertyChanged(() => SelectedNOStr_CenterCal);
             }
         }
@@ -1446,6 +1466,7 @@ namespace BRX.ViewModel
         /// <param name="msgWindow"></param>
         private void WindowCreatedMessage(Window msgWindow)
         {
+            if (msgWindow == null) return;
             if (msgWindow.Name == WinNames.WallCalWinName)
                 IsWallCalWinOpened = true;
             if (msgWindow.Name == WinNames.CenterCalWinName)
@@ -1460,16 +1481,24 @@ namespace BRX.ViewModel
         /// </summary>
         public void SaveExpData()
         {
-            var task = System.Windows.Application.Current.Dispatcher.BeginInvoke(new Action(() =>
+            var task = System.Windows.Application.Current?.Dispatcher?.BeginInvoke(new Action(() =>
                 {
 
                 }
             ));
-            task.Completed += new EventHandler(Task_Completed);
+            if (task != null) task.Completed += new EventHandler(Task_Completed);
         }
         public void Task_Completed(object sender, EventArgs e)
         {
         }
 
+
+        public override void Cleanup()
+        {
+            base.Cleanup();
+
+            CalDAL?.Cleanup();
+            CalRepDAL?.Cleanup();
+        }
     }
 }

@@ -260,5 +260,10 @@ namespace BRX.DAL.RepDAL
             }
 
         }
+
+        public void Cleanup()
+        {
+            Messenger.Default.Unregister(this);
+        }
     }
 }

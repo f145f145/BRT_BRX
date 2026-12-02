@@ -112,7 +112,7 @@ namespace BRX.BLL
             newRec.Tf1 = Dev.AIList[0].ValueFinal;
             newRec.Tf2 = Dev.AIList[1].ValueFinal;
             newRec.Vo = Dev.AOList[0].ValueFinal;
-            var task = System.Windows.Application.Current.Dispatcher.BeginInvoke(new Action(() =>
+            var task = System.Windows.Application.Current?.Dispatcher?.BeginInvoke(new Action(() =>
             {
                CenterCalDQ.HeightPointDQ.RecList_CenterCal.Add(newRec);
             }

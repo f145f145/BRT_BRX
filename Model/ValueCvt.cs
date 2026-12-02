@@ -56,10 +56,10 @@ namespace BRX.Model
 
         private static byte Bools2Byte(bool[] array)
         {
-            if (array != null && array.Length > 0)
+            if (array != null && array.Length >= 0)
             {
                 byte b = 0;
-                for (int i = 0; i < 8; i++)
+                for (int i = 0; i < array.Length; i++)
                 {
                     if (array[i])
                     {
@@ -117,7 +117,7 @@ namespace BRX.Model
         /// <returns>转换结果</returns>
         public static float GetRealFromUshort(ushort[] src, int start)
         {
-            if ((src.Length - start) > 1)
+            if (src != null && start >= 0 && src.Length - start > 1)
             {
                 ushort[] temp = new ushort[2];
                 for (int i = 0; i < 2; i++)
@@ -142,7 +142,7 @@ namespace BRX.Model
         /// <returns>转换结果</returns>
         public static float GetRealFromUshortBigEnd(ushort[] src, int start)
         {
-            if ((src.Length - start) > 1)
+            if (src != null && start >= 0 && src.Length - start > 1)
             {
                 ushort[] temp1 = new ushort[2];
                 temp1[1] = src[start];
@@ -165,6 +165,8 @@ namespace BRX.Model
         /// <returns>转换结果</returns>
         public static short GetShortFromUshort(ushort[] src, int start)
         {
+            if (src == null || start < 0 || start >= src.Length)
+                return 0;
             ushort[] temp = new ushort[1];
             temp[0] = src[start];
             byte[] bytesTemp = Ushorts2Bytes(temp);
@@ -181,6 +183,8 @@ namespace BRX.Model
         /// <returns></returns>
         public static bool[] GetBoolsFromUshort(ushort[] src, int start, int num)
         {
+            if (src == null || start < 0 || num < 0 || start + num > src.Length)
+                return new bool[0];
             ushort[] temp = new ushort[num];
             for (int i = 0; i < num; i++)
             {

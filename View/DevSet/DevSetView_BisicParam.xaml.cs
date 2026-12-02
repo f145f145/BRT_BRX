@@ -107,7 +107,7 @@ namespace BRX.View.DevSet
             }
             catch (Exception ex)
             {
-                ;
+                MessageBox.Show(ex.ToString());
             }
         }
 

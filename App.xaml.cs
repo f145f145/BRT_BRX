@@ -81,5 +81,11 @@ namespace BRX
             //  MessageBox.Show("系统异常3");
 
         }
+
+        protected override void OnExit(ExitEventArgs e)
+        {
+            BRX.ViewModel.ViewModelLocator.Cleanup();
+            base.OnExit(e);
+        }
     }
 }

@@ -726,5 +726,10 @@ namespace BRX.Model.Exp
 
             return TestStage.Wait_Stage;
         }
+
+        public void Cleanup()
+        {
+            Messenger.Default.Unregister(this);
+        }
     }
 }

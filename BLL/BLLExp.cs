@@ -24,6 +24,8 @@ namespace BRX.BLL
 {
     public partial class Bll : ObservableObject
     {
+        private DateTime _test30PromptTime = DateTime.MinValue;
+
         /// <summary>
         /// 测试试验事务
         /// </summary>
@@ -217,12 +219,15 @@ namespace BRX.BLL
                                         Thread.Sleep(50);
                                         Test30BeginJust = false;
 
-                                        var task = System.Windows.Application.Current.Dispatcher.BeginInvoke(new Action(() =>
+                                        var task = System.Windows.Application.Current?.Dispatcher?.BeginInvoke(new Action(() =>
                                         {
                                             Messenger.Default.Send<string>("已进入30min测试阶段，请尽快将试样放入炉内!!!", "PopMessage");
                                         }));
-                                        Thread.Sleep(5000); //延时5秒
+                                        _test30PromptTime = DateTime.Now;
                                     }
+
+                                    if ((DateTime.Now - _test30PromptTime).TotalSeconds < 5)
+                                        return;
 
                                     ExpBRXDQ.SpDQ.StageDQ = TestStage.Test_Stage;
                                     //计算正式测试开始以后的时间
@@ -343,7 +348,7 @@ namespace BRX.BLL
                             }
 
                             //弹窗提示，播放语音提示
-                            var task = System.Windows.Application.Current.Dispatcher.BeginInvoke(new Action(() =>
+                            var task = System.Windows.Application.Current?.Dispatcher?.BeginInvoke(new Action(() =>
                             {
                                 Messenger.Default.Send<int>(next, "ExpEndedMessage");
                             }));
@@ -388,7 +393,7 @@ namespace BRX.BLL
                 IsFired = Dev.IsFired
             };
 
-            var task = System.Windows.Application.Current.Dispatcher.BeginInvoke(new Action(() =>
+            var task = System.Windows.Application.Current?.Dispatcher?.BeginInvoke(new Action(() =>
             {
                 ExpBRXDQ.SpDQ.RecList_All.Add(newRec);
             }
@@ -406,12 +411,12 @@ namespace BRX.BLL
         private void ExpStartDataSet()
         {
             VoValueList = new List<double>();
-            var task = Application.Current.Dispatcher.BeginInvoke(new Action(() =>
+            var task = Application.Current?.Dispatcher?.BeginInvoke(new Action(() =>
             {
                 ExpBRXDQ.SpDQ.DataReset();
             }
             ));
-            task.Completed += new EventHandler(Task_Completed);
+            if (task != null) task.Completed += new EventHandler(Task_Completed);
             //清空原始数据记录，保存复位后的数据
             Messenger.Default.Send<int>(ExpBRXDQ.SpDQ.SpNO, "SpInitRecClearMessage");
             Messenger.Default.Send<string>("SaveDataExpBRX", "SaveExpBRXMessage");
@@ -516,6 +521,7 @@ namespace BRX.BLL
                     if ((Dev.IsStd2023 && Dev.T2StbBalanceEst.IsFitAll) || Dev.IsStd2010)
                     {
                         Test30BeginJust = true;
+                        _test30PromptTime = DateTime.MinValue;
                         ExpBRXDQ.SpDQ.TimeTest30.IsStarted = true;
                         ExpBRXDQ.SpDQ.TimeTest30.StartTime = DateTime.Now;
 

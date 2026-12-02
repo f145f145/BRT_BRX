@@ -577,13 +577,13 @@ namespace BRX.BLL
                         Dev.IsCalcT2K = false;
 
                         //保存数据
-                        var task1 = System.Windows.Application.Current.Dispatcher.BeginInvoke(new Action(() =>
+                        var task1 = System.Windows.Application.Current?.Dispatcher?.BeginInvoke(new Action(() =>
                         {
                             Messenger.Default.Send<string>("SaveDevSettings", "DevDataRWMessage");
                         }));
 
                         //弹窗提示
-                        var task = System.Windows.Application.Current.Dispatcher.BeginInvoke(new Action(() =>
+                        var task = System.Windows.Application.Current?.Dispatcher?.BeginInvoke(new Action(() =>
                         {
                             Messenger.Default.Send<string>("T2的系数已计算完毕并保存，相关设定已复位", "PopMessage");
                         }));
@@ -893,6 +893,11 @@ namespace BRX.BLL
 
         public void Task_Completed(object sender, EventArgs e)
         {
+        }
+
+        public void Cleanup()
+        {
+            Messenger.Default.Unregister(this);
         }
     }
 }

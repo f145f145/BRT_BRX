@@ -12,7 +12,7 @@
                   Width="1366" Height="768"
                   WindowStartupLocation="CenterScreen"
                   ShowInTaskbar="True"
-                  Closing="Window_Closing" ResizeMode="CanMinimize" 
+                  Closing="Window_Closing" ResizeMode="CanResize" 
                   WindowState ="Normal"
                   DataContext ="{Binding Source ={StaticResource Locator },Path =MainVM}">
 
@@ -559,27 +559,27 @@
                         <TextBlock Text="检测日期：" Grid.Row="0"  Grid.Column="2" Style="{StaticResource TextBlock2}"/>
                         <TextBlock Text="报告日期：" Grid.Row="1"  Grid.Column="2" Style="{StaticResource TextBlock2}"/>
                         <TextBlock Text="试验补充说明：" Grid.Row="2"  Grid.Column="0" Style="{StaticResource TextBlock2}"/>
-                        <TextBox Text="{Binding ExpBRXDQ .ExpNO}" Grid.Row="0"  Grid.Column ="1" IsReadOnly="True" Width="300"/>
-                        <TextBox Text="{Binding ExpBRXDQ .RepNO, Mode=TwoWay}" Grid.Row="1"  Grid.Column ="1" Width="300"/>
-                        <DatePicker Text="{Binding ExpBRXDQ.CreatTime, Mode=TwoWay, StringFormat=yyyy-MM-dd}" Grid.Row="0" Grid.Column="3" VerticalContentAlignment="Center" Height="40" Width="300" FontSize ="18" Margin="5"/>
-                        <DatePicker Text="{Binding ExpBRXDQ.RepTime, Mode=TwoWay, StringFormat=yyyy-MM-dd}" Grid.Row="1" Grid.Column="3" VerticalContentAlignment="Center" Height="40" Width="300" FontSize ="18" Margin="5"/>
-                        <TextBox Text="{Binding ExpBRXDQ .ExpDetail, Mode=TwoWay}" Grid.Row="2"  Grid.Column ="1" Grid.ColumnSpan="3" Width="950"/>
+                        <TextBox Text="{Binding ExpBRXDQ .ExpNO}" Grid.Row="0"  Grid.Column ="1" IsReadOnly="True" Width="auto" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"/>
+                        <TextBox Text="{Binding ExpBRXDQ .RepNO, Mode=TwoWay}" Grid.Row="1"  Grid.Column ="1" Width="auto" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"/>
+                        <DatePicker Text="{Binding ExpBRXDQ.CreatTime, Mode=TwoWay, StringFormat=yyyy-MM-dd}" Grid.Row="0" Grid.Column="3" VerticalContentAlignment="Center" Height="40" Width="auto" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" FontSize ="18" Margin="5"/>
+                        <DatePicker Text="{Binding ExpBRXDQ.RepTime, Mode=TwoWay, StringFormat=yyyy-MM-dd}" Grid.Row="1" Grid.Column="3" VerticalContentAlignment="Center" Height="40" Width="auto" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" FontSize ="18" Margin="5"/>
+                        <TextBox Text="{Binding ExpBRXDQ .ExpDetail, Mode=TwoWay}" Grid.Row="2"  Grid.Column ="1" Grid.ColumnSpan="3" Width="auto" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"/>
 
                         <TextBlock Text="委  托  单  位：" Grid.Row="3"  Grid.Column="0" Style="{StaticResource TextBlock2}"/>
                         <TextBlock Text="委托日期：" Grid.Row="3"  Grid.Column="2" Style="{StaticResource TextBlock2}"/>
                         <TextBlock Text="委托单位地址：" Grid.Row="4"  Grid.Column="0" Style="{StaticResource TextBlock2}"/>
-                        <TextBox Text="{Binding ExpBRXDQ .WTDW, Mode=TwoWay}" Grid.Row="3"  Grid.Column ="1" Width="300"/>
-                        <DatePicker Text="{Binding ExpBRXDQ.WTTime, Mode=TwoWay, StringFormat=yyyy-MM-dd}" Grid.Row="3" Grid.Column="3" VerticalContentAlignment="Center" Height="40" Width="300" FontSize ="18" Margin="5"/>
-                        <TextBox Text="{Binding ExpBRXDQ .WTDWDZ, Mode=TwoWay}" Grid.Row="4"  Grid.Column ="1" Width="300" />
+                        <TextBox Text="{Binding ExpBRXDQ .WTDW, Mode=TwoWay}" Grid.Row="3"  Grid.Column ="1" Width="auto" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"/>
+                        <DatePicker Text="{Binding ExpBRXDQ.WTTime, Mode=TwoWay, StringFormat=yyyy-MM-dd}" Grid.Row="3" Grid.Column="3" VerticalContentAlignment="Center" Height="40" Width="auto" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" FontSize ="18" Margin="5"/>
+                        <TextBox Text="{Binding ExpBRXDQ .WTDWDZ, Mode=TwoWay}" Grid.Row="4"  Grid.Column ="1" Width="auto" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"/>
 
                         <TextBlock Text="项  目  名  称：" Grid.Row="5"  Grid.Column="0" Style="{StaticResource TextBlock2}"/>
                         <TextBlock Text="项目地址：" Grid.Row="5"  Grid.Column="2" Style="{StaticResource TextBlock2}"/>
-                        <TextBox Text="{Binding ExpBRXDQ .XMMC, Mode=TwoWay}" Grid.Row="5"  Grid.Column ="1" Width="300" />
-                        <TextBox Text="{Binding ExpBRXDQ .XMDZ, Mode=TwoWay}" Grid.Row="5"  Grid.Column ="3" Width="300" />
+                        <TextBox Text="{Binding ExpBRXDQ .XMMC, Mode=TwoWay}" Grid.Row="5"  Grid.Column ="1" Width="auto" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"/>
+                        <TextBox Text="{Binding ExpBRXDQ .XMDZ, Mode=TwoWay}" Grid.Row="5"  Grid.Column ="3" Width="auto" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"/>
                         <TextBlock Text="生  产  厂  家：" Grid.Row="6"  Grid.Column="0" Style="{StaticResource TextBlock2}"/>
                         <TextBlock Text="厂家厂址：" Grid.Row="6"  Grid.Column="2" Style="{StaticResource TextBlock2}"/>
-                        <TextBox Text="{Binding ExpBRXDQ .SCCJ, Mode=TwoWay}" Grid.Row="6"  Grid.Column ="1" Width="300" />
-                        <TextBox Text="{Binding ExpBRXDQ .CJCZ, Mode=TwoWay}" Grid.Row="6"  Grid.Column ="3" Width="300" />
+                        <TextBox Text="{Binding ExpBRXDQ .SCCJ, Mode=TwoWay}" Grid.Row="6"  Grid.Column ="1" Width="auto" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"/>
+                        <TextBox Text="{Binding ExpBRXDQ .CJCZ, Mode=TwoWay}" Grid.Row="6"  Grid.Column ="3" Width="auto" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"/>
 
                         <Button Content="保存设置" Command="{Binding MainWinCommand}" CommandParameter="2501"  Grid.Row="7" Grid.Column ="1"/>
                         <Button Content="取消修改" Command="{Binding MainWinCommand}" CommandParameter="2601"  Grid.Row="7" Grid.Column ="3" HorizontalAlignment ="Right " Margin ="0,0,100,0"/>
@@ -629,32 +629,32 @@
                                     <ColumnDefinition Width="*"/>
                                 </Grid.ColumnDefinitions>
                                 <TextBlock Text="样  品  名  称：" Grid.Row="0"  Grid.Column="0" Style="{StaticResource TextBlock2}"/>
-                                <TextBox Text="{Binding ExpBRXDQ.YPMC, Mode=TwoWay}" Grid.Row="0" Grid.Column ="1" Grid.ColumnSpan="3" Width="340"/>
+                                <TextBox Text="{Binding ExpBRXDQ.YPMC, Mode=TwoWay}" Grid.Row="0" Grid.Column ="1" Grid.ColumnSpan="3" Width="auto" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"/>
                                 <TextBlock Text="样  品  编  号：" Grid.Row="0"  Grid.Column="4" Style="{StaticResource TextBlock2}" Visibility="{Binding Dev.HideSY2345, Converter={StaticResource BVNotConverter}}"/>
-                                <TextBox Text="{Binding ExpBRXDQ.YPNO, Mode=TwoWay}" Grid.Row="0" Grid.Column ="5" Grid.ColumnSpan="5" Width="630" Visibility="{Binding Dev.HideSY2345, Converter={StaticResource BVNotConverter}}"/>
+                                <TextBox Text="{Binding ExpBRXDQ.YPNO, Mode=TwoWay}" Grid.Row="0" Grid.Column ="5" Grid.ColumnSpan="5" Width="auto" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Visibility="{Binding Dev.HideSY2345, Converter={StaticResource BVNotConverter}}"/>
 
                                 <TextBlock Text="样  品  数  量：" Grid.Row="1"  Grid.Column="0" Style="{StaticResource TextBlock2}" Visibility="{Binding Dev.HideSY2345, Converter={StaticResource BVNotConverter}}"/>
-                                <TextBox Text="{Binding ExpBRXDQ.YPSL, Mode=OneWay, StringFormat={}{0:0}}" Grid.Row="1"  Grid.Column ="1" Width="100" IsReadOnly="True" Visibility="{Binding Dev.HideSY2345, Converter={StaticResource BVNotConverter}}"/>
+                                <TextBox Text="{Binding ExpBRXDQ.YPSL, Mode=OneWay, StringFormat={}{0:0}}" Grid.Row="1"  Grid.Column ="1" Width="auto" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" IsReadOnly="True" Visibility="{Binding Dev.HideSY2345, Converter={StaticResource BVNotConverter}}"/>
                                 <TextBlock Text="到样日期：" Grid.Row="1"  Grid.Column="2" Style="{StaticResource TextBlock2}"/>
-                                <DatePicker Text="{Binding ExpBRXDQ.DYRQ, Mode=TwoWay, StringFormat=yyyy-MM-dd}" Grid.Row="1" Grid.Column="3" VerticalContentAlignment="Center" Height="40" Width="130" FontSize ="18" Margin="5"/>
+                                <DatePicker Text="{Binding ExpBRXDQ.DYRQ, Mode=TwoWay, StringFormat=yyyy-MM-dd}" Grid.Row="1" Grid.Column="3" VerticalContentAlignment="Center" Height="40" Width="auto" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" FontSize ="18" Margin="5"/>
                                 <TextBlock Text="密度(kg/m³)：" Grid.Row="1"  Grid.Column="4" Style="{StaticResource TextBlock2}"/>
-                                <TextBox Text="{Binding ExpBRXDQ.MD, Mode=TwoWay, StringFormat={}{0:0.000}}" Grid.Row="1"  Grid.Column ="5" Width="100"/>
+                                <TextBox Text="{Binding ExpBRXDQ.MD, Mode=TwoWay, StringFormat={}{0:0.000}}" Grid.Row="1"  Grid.Column ="5" Width="auto" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"/>
                                 <TextBlock Text="面密度(kg/m²)：" Grid.Row="1"  Grid.Column="6" Style="{StaticResource TextBlock2}"/>
-                                <TextBox Text="{Binding ExpBRXDQ.MMD, Mode=TwoWay, StringFormat={}{0:0.000}}" Grid.Row="1"  Grid.Column ="7" Width="100"/>
+                                <TextBox Text="{Binding ExpBRXDQ.MMD, Mode=TwoWay, StringFormat={}{0:0.000}}" Grid.Row="1"  Grid.Column ="7" Width="auto" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"/>
                                 <TextBlock Text="厚度(mm)：" Grid.Row="1"  Grid.Column="8" Style="{StaticResource TextBlock2}"/>
-                                <TextBox Text="{Binding ExpBRXDQ.HD, Mode=TwoWay, StringFormat={}{0:0.0}}" Grid.Row="1"  Grid.Column ="9" Width="100"/>
+                                <TextBox Text="{Binding ExpBRXDQ.HD, Mode=TwoWay, StringFormat={}{0:0.0}}" Grid.Row="1"  Grid.Column ="9" Width="auto" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"/>
 
                                 <TextBlock Text="制  品  标  识：" Grid.Row="2"  Grid.Column="0" Style="{StaticResource TextBlock2}"/>
-                                <TextBox Text="{Binding ExpBRXDQ.ZPBS, Mode=TwoWay}" Grid.Row="2" Grid.Column ="1" Grid.ColumnSpan="9" Width="1130"/>
+                                <TextBox Text="{Binding ExpBRXDQ.ZPBS, Mode=TwoWay}" Grid.Row="2" Grid.Column ="1" Grid.ColumnSpan="9" Width="auto" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"/>
 
                                 <TextBlock Text="抽样程序说明：" Grid.Row="3"  Grid.Column="0" Style="{StaticResource TextBlock2}"/>
-                                <TextBox Text="{Binding ExpBRXDQ.CYCX, Mode=TwoWay}" Grid.Row="3" Grid.Column ="1" Grid.ColumnSpan="9" Width="1130"/>
+                                <TextBox Text="{Binding ExpBRXDQ.CYCX, Mode=TwoWay}" Grid.Row="3" Grid.Column ="1" Grid.ColumnSpan="9" Width="auto" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"/>
 
                                 <TextBlock Text="状态调节说明：" Grid.Row="4"  Grid.Column="0" Style="{StaticResource TextBlock2}"/>
-                                <TextBox Text="{Binding ExpBRXDQ.ZTTJ, Mode=TwoWay}" Grid.Row="4" Grid.Column ="1" Grid.ColumnSpan="9" Width="1130"/>
+                                <TextBox Text="{Binding ExpBRXDQ.ZTTJ, Mode=TwoWay}" Grid.Row="4" Grid.Column ="1" Grid.ColumnSpan="9" Width="auto" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"/>
 
                                 <TextBlock Text="结  构  信  息：" Grid.Row="5"  Grid.Column="0" Style="{StaticResource TextBlock2}"/>
-                                <TextBox Text="{Binding ExpBRXDQ.JGXX, Mode=TwoWay}" Grid.Row="5" Grid.Column ="1" Grid.ColumnSpan="9" Width="1130"/>
+                                <TextBox Text="{Binding ExpBRXDQ.JGXX, Mode=TwoWay}" Grid.Row="5" Grid.Column ="1" Grid.ColumnSpan="9" Width="auto" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"/>
 
                                 <TextBlock Text="使用附加热电偶：" Grid.Row="6"  Grid.Column="0" Style="{StaticResource TextBlock2}" Foreground="OrangeRed" FontWeight="Bold"/>
                                 <CheckBox Content="使用" IsChecked ="{Binding ExpBRXDQ.UseAddT, Mode=TwoWay}" Grid.Row="6" Grid.Column="1" FontSize="18" FontWeight="Bold" HorizontalAlignment="Center"/>
@@ -676,8 +676,8 @@
                                 <TextBlock Text="试样一" Grid.Row="0"  Grid.Column="0" Grid.ColumnSpan="2" HorizontalAlignment="Center" FontWeight="Bold" Style="{StaticResource TextBlock2}" Visibility="{Binding Dev.HideSY2345, Converter={StaticResource BVNotConverter}}"/>
                                 <TextBlock Text="初始质量(g)：" Grid.Row="1"  Grid.Column="0" Style="{StaticResource TextBlock2}"/>
                                 <TextBlock Text="试验后质量(g)：" Grid.Row="2"  Grid.Column="0" Style="{StaticResource TextBlock2}"/>
-                                <TextBox Text="{Binding ExpBRXDQ .SpList[0].WeightBefore, Mode=TwoWay, StringFormat={}{0:0.000}}" Grid.Row="1"  Grid.Column ="1" Width="100"/>
-                                <TextBox Text="{Binding ExpBRXDQ .SpList[0].WeightFinal, Mode=TwoWay, StringFormat={}{0:0.000}}" Grid.Row="2"  Grid.Column ="1" Width="100"/>
+                                <TextBox Text="{Binding ExpBRXDQ .SpList[0].WeightBefore, Mode=TwoWay, StringFormat={}{0:0.000}}" Grid.Row="1"  Grid.Column ="1" Width="auto" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"/>
+                                <TextBox Text="{Binding ExpBRXDQ .SpList[0].WeightFinal, Mode=TwoWay, StringFormat={}{0:0.000}}" Grid.Row="2"  Grid.Column ="1" Width="auto" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"/>
                             </Grid>
                         </Border>
                         <Border Grid.Row ="1" Grid.Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" BorderBrush="Black" BorderThickness="1" CornerRadius="5"  Margin="5" Background="LightBlue" Visibility="{Binding Dev.HideSY2345, Converter={StaticResource BVNotConverter}}">
@@ -694,8 +694,8 @@
                                 <TextBlock Text="试样二" Grid.Row="0"  Grid.Column="0" Grid.ColumnSpan="2" HorizontalAlignment="Center" FontWeight="Bold" Style="{StaticResource TextBlock2}"/>
                                 <TextBlock Text="初始质量(g)：" Grid.Row="1"  Grid.Column="0" Style="{StaticResource TextBlock2}"/>
                                 <TextBlock Text="试验后质量(g)：" Grid.Row="2"  Grid.Column="0" Style="{StaticResource TextBlock2}"/>
-                                <TextBox Text="{Binding ExpBRXDQ .SpList[1].WeightBefore, Mode=TwoWay, StringFormat={}{0:0.000}}" Grid.Row="1"  Grid.Column ="1" Width="100"/>
-                                <TextBox Text="{Binding ExpBRXDQ .SpList[1].WeightFinal, Mode=TwoWay, StringFormat={}{0:0.000}}" Grid.Row="2"  Grid.Column ="1" Width="100"/>
+                                <TextBox Text="{Binding ExpBRXDQ .SpList[1].WeightBefore, Mode=TwoWay, StringFormat={}{0:0.000}}" Grid.Row="1"  Grid.Column ="1" Width="auto" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"/>
+                                <TextBox Text="{Binding ExpBRXDQ .SpList[1].WeightFinal, Mode=TwoWay, StringFormat={}{0:0.000}}" Grid.Row="2"  Grid.Column ="1" Width="auto" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"/>
                             </Grid>
                         </Border>
                         <Border Grid.Row ="1" Grid.Column="2" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" BorderBrush="Black" BorderThickness="1" CornerRadius="5"  Margin="5" Background="SkyBlue" Visibility="{Binding Dev.HideSY2345, Converter={StaticResource BVNotConverter}}">
@@ -712,8 +712,8 @@
                                 <TextBlock Text="试样三" Grid.Row="0"  Grid.Column="0" Grid.ColumnSpan="2" HorizontalAlignment="Center" FontWeight="Bold" Style="{StaticResource TextBlock2}"/>
                                 <TextBlock Text="初始质量(g)：" Grid.Row="1"  Grid.Column="0" Style="{StaticResource TextBlock2}"/>
                                 <TextBlock Text="试验后质量(g)：" Grid.Row="2"  Grid.Column="0" Style="{StaticResource TextBlock2}"/>
-                                <TextBox Text="{Binding ExpBRXDQ .SpList[2].WeightBefore, Mode=TwoWay, StringFormat={}{0:0.000}}" Grid.Row="1"  Grid.Column ="1" Width="100"/>
-                                <TextBox Text="{Binding ExpBRXDQ .SpList[2].WeightFinal, Mode=TwoWay, StringFormat={}{0:0.000}}" Grid.Row="2"  Grid.Column ="1" Width="100"/>
+                                <TextBox Text="{Binding ExpBRXDQ .SpList[2].WeightBefore, Mode=TwoWay, StringFormat={}{0:0.000}}" Grid.Row="1"  Grid.Column ="1" Width="auto" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"/>
+                                <TextBox Text="{Binding ExpBRXDQ .SpList[2].WeightFinal, Mode=TwoWay, StringFormat={}{0:0.000}}" Grid.Row="2"  Grid.Column ="1" Width="auto" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"/>
                             </Grid>
                         </Border>
                         <Border Grid.Row ="1" Grid.Column="3" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" BorderBrush="Black" BorderThickness="1" CornerRadius="5"  Margin="5" Background="LightSkyBlue" Visibility="{Binding Dev.HideSY2345, Converter={StaticResource BVNotConverter}}">
@@ -730,8 +730,8 @@
                                 <TextBlock Text="试样四" Grid.Row="0"  Grid.Column="0" Grid.ColumnSpan="2" HorizontalAlignment="Center" FontWeight="Bold" Style="{StaticResource TextBlock2}"/>
                                 <TextBlock Text="初始质量(g)：" Grid.Row="1"  Grid.Column="0" Style="{StaticResource TextBlock2}"/>
                                 <TextBlock Text="试验后质量(g)：" Grid.Row="2"  Grid.Column="0" Style="{StaticResource TextBlock2}"/>
-                                <TextBox Text="{Binding ExpBRXDQ .SpList[3].WeightBefore, Mode=TwoWay, StringFormat={}{0:0.000}}" Grid.Row="1"  Grid.Column ="1" Width="100"/>
-                                <TextBox Text="{Binding ExpBRXDQ .SpList[3].WeightFinal, Mode=TwoWay, StringFormat={}{0:0.000}}" Grid.Row="2"  Grid.Column ="1" Width="100"/>
+                                <TextBox Text="{Binding ExpBRXDQ .SpList[3].WeightBefore, Mode=TwoWay, StringFormat={}{0:0.000}}" Grid.Row="1"  Grid.Column ="1" Width="auto" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"/>
+                                <TextBox Text="{Binding ExpBRXDQ .SpList[3].WeightFinal, Mode=TwoWay, StringFormat={}{0:0.000}}" Grid.Row="2"  Grid.Column ="1" Width="auto" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"/>
                             </Grid>
                         </Border>
                         <Border Grid.Row ="1" Grid.Column="4" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" BorderBrush="Black" BorderThickness="1" CornerRadius="5"  Margin="5" Background="DeepSkyBlue" Visibility="{Binding Dev.HideSY2345, Converter={StaticResource BVNotConverter}}">
@@ -748,8 +748,8 @@
                                 <TextBlock Text="试样五" Grid.Row="0"  Grid.Column="0" Grid.ColumnSpan="2" HorizontalAlignment="Center" FontWeight="Bold" Style="{StaticResource TextBlock2}"/>
                                 <TextBlock Text="初始质量(g)：" Grid.Row="1"  Grid.Column="0" Style="{StaticResource TextBlock2}"/>
                                 <TextBlock Text="试验后质量(g)：" Grid.Row="2"  Grid.Column="0" Style="{StaticResource TextBlock2}"/>
-                                <TextBox Text="{Binding ExpBRXDQ .SpList[4].WeightBefore, Mode=TwoWay, StringFormat={}{0:0.000}}" Grid.Row="1"  Grid.Column ="1" Width="100"/>
-                                <TextBox Text="{Binding ExpBRXDQ .SpList[4].WeightFinal, Mode=TwoWay, StringFormat={}{0:0.000}}" Grid.Row="2"  Grid.Column ="1" Width="100"/>
+                                <TextBox Text="{Binding ExpBRXDQ .SpList[4].WeightBefore, Mode=TwoWay, StringFormat={}{0:0.000}}" Grid.Row="1"  Grid.Column ="1" Width="auto" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"/>
+                                <TextBox Text="{Binding ExpBRXDQ .SpList[4].WeightFinal, Mode=TwoWay, StringFormat={}{0:0.000}}" Grid.Row="2"  Grid.Column ="1" Width="auto" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"/>
                             </Grid>
                         </Border>
 
@@ -922,6 +922,66 @@
                                             </Border>
                                         </Grid>
                                     </TabItem>
+                                    <TabItem Header="●数据处理  " IsEnabled="True" mah:HeaderedControlHelper.HeaderFontSize="16">
+                                        <Grid >
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="*"/>
+                                                <RowDefinition Height="*"/>
+                                            </Grid.RowDefinitions>
+                                            <Border Grid.Row="0" BorderBrush="Black" BorderThickness="1" CornerRadius="5"  Margin="5" Padding="0" Background="LightCyan" Visibility="{Binding Dev.PermitCopyData, Converter={StaticResource BVNotConverter}}">
+                                                <Grid >
+                                                    <Grid.RowDefinitions>
+                                                        <RowDefinition Height="40"/>
+                                                        <RowDefinition Height="*"/>
+                                                        <RowDefinition Height="*"/>
+                                                        <RowDefinition Height="*"/>
+                                                    </Grid.RowDefinitions>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="auto"/>
+                                                        <ColumnDefinition Width="*"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Text="复制数据" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" FontSize="18" FontWeight="ExtraBold" Style="{StaticResource TextBlock2}" HorizontalAlignment="Left"/>
+                                                    <TextBlock Text="复制前请确认该试样数据完整!" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" FontSize="18" FontWeight="ExtraBold" Foreground="OrangeRed" Style="{StaticResource TextBlock2}" HorizontalAlignment="Right"/>
+
+                                                    <Button Content="复制本试样数据" Command="{Binding MainWinCommand}" CommandParameter="3301" Grid.Row="1" Grid.Column ="0" Grid.ColumnSpan="2" Width="150" Height="50"/>
+
+                                                    <TextBlock Text="复制试验：" Grid.Row="2" Grid.Column="0"  Style="{StaticResource TextBlock2}"/>
+                                                    <TextBlock Text="复制试样：" Grid.Row="3" Grid.Column="0"  Style="{StaticResource TextBlock2}"/>
+                                                    <TextBox Text="{Binding Dev.ExpNo_Source, Mode=OneWay}" Grid.Row="2"  Grid.Column ="1" Width="auto" Height="40" IsReadOnly="True" HorizontalAlignment="Stretch"/>
+                                                    <TextBox Text="{Binding Dev.SpNO_Source, Mode=OneWay, StringFormat={}{0:0}}" Grid.Row="3"  Grid.Column ="1" Width="auto" Height="40" IsReadOnly="True" HorizontalAlignment="Stretch"/>
+                                                </Grid>
+                                            </Border>
+                                            <Border Grid.Row="1" BorderBrush="Black" BorderThickness="1" CornerRadius="5"  Margin="5" Padding="0" Background="LightCyan">
+                                                <Grid >
+                                                    <Grid.RowDefinitions>
+                                                        <RowDefinition Height="*"/>
+                                                        <RowDefinition Height="*"/>
+                                                        <RowDefinition Height="*"/>
+                                                        <RowDefinition Height="*"/>
+                                                    </Grid.RowDefinitions>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="auto"/>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="*"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Text="粘贴数据" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" FontSize="18" FontWeight="ExtraBold" Style="{StaticResource TextBlock2}" HorizontalAlignment="Left"/>
+
+                                                    <Button Content="粘贴数据至本试样" Command="{Binding MainWinCommand}" CommandParameter="3301" Grid.Row="0" Grid.Column ="1" Width="150" Height="50"/>
+
+                                                    <Button Content="保存数据" Command="{Binding MainWinCommand}" CommandParameter="3301" Grid.Row="0" Grid.Column ="3" Width="80" Height="50"/>
+                                                    
+                                                    <TextBlock Text="目标试验：" Grid.Row="1" Grid.Column="0"  Style="{StaticResource TextBlock2}"/>
+                                                    <TextBlock Text="目标试样：" Grid.Row="2" Grid.Column="0"  Style="{StaticResource TextBlock2}"/>
+                                                    <TextBox Text="{Binding Dev.ExpNo_Dest, Mode=OneWay}" Grid.Row="1"  Grid.Column ="1" Grid.ColumnSpan="2" Width="auto" Height="40" IsReadOnly="True" HorizontalAlignment="Stretch"/>
+                                                    <TextBox Text="{Binding Dev.SpNO_Dest, Mode=OneWay, StringFormat={}{0:0}}" Grid.Row="2"  Grid.Column ="1" Grid.ColumnSpan="2" Width="auto" Height="40" IsReadOnly="True" HorizontalAlignment="Stretch"/>
+
+                                                    <TextBlock Text="试验开始时间：" Grid.Row="3"  Style="{StaticResource TextBlock2}"/>
+                                                    <mah:DateTimePicker SelectedDateTime="{Binding Dev.TestTimeDest, Mode=TwoWay}" Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="2" VerticalContentAlignment="Center" Height="40" Width="auto" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" FontSize ="18" Margin="5"/>
+                                                </Grid>
+                                            </Border>
+
+                                        </Grid>
+                                    </TabItem>
                                 </TabControl>
                             </Grid>
                         </TabItem>
@@ -968,7 +1028,7 @@
                                 </Border>
                                 <TabControl Grid.Row="0"  Grid.Column="1">
                                     <TabItem Header="●计算数据  " IsEnabled="True" mah:HeaderedControlHelper.HeaderFontSize="16">
-                                        <Border BorderBrush="Black" BorderThickness="1" CornerRadius="5"  Margin="5" Padding="0" Background="LightCyan">
+                                        <Border BorderBrush="Black" BorderThickness="1" CornerRadius="5"  Margin="5" Padding="0" Background="LightBlue">
                                             <Grid >
                                                 <Grid.RowDefinitions>
                                                     <RowDefinition Height="*"/>
@@ -1120,7 +1180,7 @@
                                 </Border>
                                 <TabControl Grid.Row="0"  Grid.Column="1">
                                     <TabItem Header="●计算数据  " IsEnabled="True" mah:HeaderedControlHelper.HeaderFontSize="16">
-                                        <Border BorderBrush="Black" BorderThickness="1" CornerRadius="5"  Margin="5" Padding="0" Background="LightCyan">
+                                        <Border BorderBrush="Black" BorderThickness="1" CornerRadius="5"  Margin="5" Padding="0" Background="SkyBlue">
                                             <Grid >
                                                 <Grid.RowDefinitions>
                                                     <RowDefinition Height="*"/>
@@ -1272,7 +1332,7 @@
                                 </Border>
                                 <TabControl Grid.Row="0"  Grid.Column="1">
                                     <TabItem Header="●计算数据  " IsEnabled="True" mah:HeaderedControlHelper.HeaderFontSize="16">
-                                        <Border BorderBrush="Black" BorderThickness="1" CornerRadius="5"  Margin="5" Padding="0" Background="LightCyan">
+                                        <Border BorderBrush="Black" BorderThickness="1" CornerRadius="5"  Margin="5" Padding="0" Background="LightSkyBlue">
                                             <Grid >
                                                 <Grid.RowDefinitions>
                                                     <RowDefinition Height="*"/>
@@ -1425,7 +1485,7 @@
                                 </Border>
                                 <TabControl Grid.Row="0"  Grid.Column="1">
                                     <TabItem Header="●计算数据  " IsEnabled="True" mah:HeaderedControlHelper.HeaderFontSize="16">
-                                        <Border BorderBrush="Black" BorderThickness="1" CornerRadius="5"  Margin="5" Padding="0" Background="LightCyan">
+                                        <Border BorderBrush="Black" BorderThickness="1" CornerRadius="5"  Margin="5" Padding="0" Background="DeepSkyBlue">
                                             <Grid >
                                                 <Grid.RowDefinitions>
                                                     <RowDefinition Height="*"/>
@@ -1690,9 +1750,9 @@
                                         <TextBlock Text="当前模式：" Grid.Row="0" Grid.Column ="0" Style="{StaticResource TextBlock2}"/>
                                         <TextBlock Text="开机时间：" Grid.Row="1" Grid.Column ="0" Style="{StaticResource TextBlock2}"/>
                                         <TextBlock Text="已开机时间：" Grid.Row="2" Grid.Column ="0" Style="{StaticResource TextBlock2}"/>
-                                        <TextBox Text="{Binding Dev.RunMode, Converter={StaticResource RunModeConverter},Mode=OneWay}" Grid.Row="0" Grid.Column ="1" IsReadOnly="True" Width="130" />
-                                        <TextBox Text="{Binding Dev.TimePowerOn,StringFormat='{}{0:yyyy年MM月dd日 HH:mm:ss}', Mode=OneWay}" Grid.Row="1" Grid.Column ="1" IsReadOnly="True" Width="130" />
-                                        <TextBox Text="{Binding Dev.TimeSpanPowerOn, Converter={StaticResource IntToMMSSConverter},Mode=OneWay}" Grid.Row="2" Grid.Column ="1" IsReadOnly="True" Width="130" />
+                                        <TextBox Text="{Binding Dev.RunMode, Converter={StaticResource RunModeConverter},Mode=OneWay}" Grid.Row="0" Grid.Column ="1" IsReadOnly="True" Width="auto" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"/>
+                                        <TextBox Text="{Binding Dev.TimePowerOn,StringFormat='{}{0:yyyy年MM月dd日 HH:mm:ss}', Mode=OneWay}" Grid.Row="1" Grid.Column ="1" IsReadOnly="True" Width="auto" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"/>
+                                        <TextBox Text="{Binding Dev.TimeSpanPowerOn, Converter={StaticResource IntToMMSSConverter},Mode=OneWay}" Grid.Row="2" Grid.Column ="1" IsReadOnly="True" Width="auto" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"/>
 
                                         <Button Content="手动调试模式" Command="{Binding MainWinCommand}" CommandParameter="4301" Grid.Row="3" Grid.Column ="0" Height="50" />
                                         <Button Content="停止调试" Command="{Binding MainWinCommand}" CommandParameter="4299" Grid.Row="3" Grid.Column ="1" Height="50"/>
@@ -1714,7 +1774,7 @@
                                             <ColumnDefinition Width="*"/>
                                         </Grid.ColumnDefinitions>
                                         <Slider Value ="{Binding VO_SDTS, Mode =TwoWay}" Grid.Row ="0" Grid.Column="0" Margin="10" Foreground="#FF747373" FontSize="18" Minimum="0" Maximum="100" AllowDrop="True" Style="{StaticResource Slider_CustomStyle}"/>
-                                        <TextBox Text="{Binding VO_SDTS, Mode =TwoWay, StringFormat={}{0:F2}}" Grid.Row ="0" Grid.Column="1" ToolTip ="电压输出百分比" Width="120"/>
+                                        <TextBox Text="{Binding VO_SDTS, Mode =TwoWay, StringFormat={}{0:F2}}" Grid.Row ="0" Grid.Column="1" ToolTip ="电压输出百分比" Width="auto" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"/>
                                         <TextBlock Text="%" Grid.Row="0" Grid.Column ="2" Style="{StaticResource TextBlock2}"/>
                                         <Button Content="发送参数" Command="{Binding MainWinCommand}" CommandParameter="4401" Grid.Row="0" Grid.Column ="3" Height="50" Width="100" Background="DarkSeaGreen"/>
                                         <Button Content="停止调试" Command="{Binding MainWinCommand}" CommandParameter="4299" Grid.Row="0" Grid.Column ="4" Height="50"/>

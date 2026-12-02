@@ -431,5 +431,125 @@ namespace BRX.Model.Dev
             }
         }
 
+        #region 复制试验
+
+        /// <summary>
+        /// 允许复制数据
+        /// </summary>
+        private bool _permitCopyData = false;
+        /// <summary>
+        /// 允许复制数据
+        /// </summary>
+        public bool PermitCopyData
+        {
+            get { return _permitCopyData; }
+            set
+            {
+                _permitCopyData = value;
+                RaisePropertyChanged(() => PermitCopyData);
+            }
+        }
+
+
+        /// <summary>
+        /// 试验编号——源数据
+        /// </summary> 
+        private string _expNo_Source = "";
+        /// <summary>
+        /// 试验编号——源数据
+        /// </summary>
+        public string ExpNo_Source
+        {
+            get { return _expNo_Source; }
+            set
+            {
+                _expNo_Source = value;
+                RaisePropertyChanged(() => ExpNo_Source);
+            }
+        }
+
+
+        /// <summary>
+        /// 试样序号——源数据
+        /// </summary>
+        private int _spNO_Source = 1;
+        /// <summary>
+        /// 试样序号——源数据
+        /// </summary>
+        public int SpNO_Source
+        {
+            get
+            {
+                return _spNO_Source;
+            }
+            set
+            {
+                _spNO_Source = value;
+                RaisePropertyChanged(() => SpNO_Source);
+            }
+        }
+
+
+        /// <summary>
+        /// 试验编号——目标数据
+        /// </summary> 
+        private string _expNo_Dest = "";
+        /// <summary>
+        /// 试验编号——目标数据
+        /// </summary>
+        public string ExpNo_Dest
+        {
+            get { return _expNo_Dest; }
+            set
+            {
+                _expNo_Dest = value;
+                RaisePropertyChanged(() => ExpNo_Dest);
+            }
+        }
+
+
+        /// <summary>
+        /// 试样序号——目标数据
+        /// </summary>
+        private int _spNO_Dest = 1;
+        /// <summary>
+        /// 试样序号——目标数据
+        /// </summary>
+        public int SpNO_Dest
+        {
+            get
+            {
+                return _spNO_Dest;
+            }
+            set
+            {
+                _spNO_Dest = value;
+                RaisePropertyChanged(() => SpNO_Dest);
+            }
+        }
+
+
+        /// <summary>
+        /// 试验开始时间
+        /// </summary>
+        private DateTime _testTimeDest = DateTime.Now;
+        /// <summary>
+        /// 试验开始时间
+        /// </summary>
+        public DateTime TestTimeDest
+        {
+            get
+            {
+                return _testTimeDest;
+            }
+            set
+            {
+                _testTimeDest = value;
+                RaisePropertyChanged(() => TestTimeDest);
+            }
+        }
+        #endregion
+
+
     }
 }

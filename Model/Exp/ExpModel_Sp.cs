@@ -14,6 +14,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Windows;
 using GalaSoft.MvvmLight;
 using GalaSoft.MvvmLight.Messaging;
 using NPOI.Util;
@@ -142,6 +143,7 @@ namespace BRX.Model.Exp
             }
         }
 
+
         /// <summary>
         /// 初始温度1（℃）
         /// </summary>
@@ -161,6 +163,7 @@ namespace BRX.Model.Exp
                 RaisePropertyChanged(() => TUpAvg);
             }
         }
+
 
         /// <summary>
         /// 初始温度2（℃）
@@ -780,7 +783,7 @@ namespace BRX.Model.Exp
         #endregion
 
 
-        #region 初始化、复位方法
+        #region 初始化、复位、复制方法
 
         /// <summary>
         /// 测试试验数据重置
@@ -815,6 +818,102 @@ namespace BRX.Model.Exp
             StageDQ = TestStage.Wait_Stage;
 
             Copyed = false;
+        }
+
+        /// <summary>
+        /// 复制当前试样数据
+        /// </summary>
+        public ExpModel_Sp Copy()
+        {
+            try
+            {
+                ExpModel_Sp newSp = new ExpModel_Sp();
+                newSp.SpNO = SpNO;
+                newSp.IsCompleted = IsCompleted;
+                newSp.TestPower = TestPower;
+                newSp.WeightBefore = WeightBefore;
+                newSp.WeightFinal = WeightFinal;
+                newSp.TStart1 = TStart1;
+                newSp.TStart2 = TStart2;
+                newSp.TFinal1 = TFinal1;
+                newSp.TFinal2 = TFinal2;
+                newSp.TMax1 = TMax1;
+                newSp.TMax2 = TMax2;
+                newSp.TscFinal = TscFinal;
+                newSp.TssFinal = TssFinal;
+                newSp.TscMax = TscMax;
+                newSp.TssMax = TssMax;
+                newSp.FireTimeSum = FireTimeSum;
+                newSp.TimeTest = TimeTest;
+
+                foreach (var log in RecList_All)
+                    newSp.RecList_All.Add(log.Copy());
+
+                foreach (var log in RecList_Stb)
+                    newSp.RecList_Stb.Add(log.Copy());
+
+                foreach (var log in RecList_Test)
+                    newSp.RecList_Test.Add(log.Copy());
+
+                return newSp;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.ToString());
+            }
+            return new ExpModel_Sp();
+        }
+
+
+        /// <summary>
+        /// 粘贴试样数据
+        /// </summary>
+        public void Past(ExpModel_Sp tempSp,DateTime timeStart)
+        {
+            try
+            {
+                IsCompleted = tempSp.IsCompleted;
+                TestPower = tempSp.TestPower;
+                WeightBefore = tempSp.WeightBefore;
+                WeightFinal = tempSp.WeightFinal;
+                TStart1 = tempSp.TStart1;
+                TStart2 = tempSp.TStart2;
+                TFinal1 = tempSp.TFinal1;
+                TFinal2 = tempSp.TFinal2;
+                TMax1 = tempSp.TMax1;
+                TMax2 = tempSp.TMax2;
+                TscFinal = tempSp.TscFinal;
+                TssFinal = tempSp.TssFinal;
+                TscMax = tempSp.TscMax;
+                TssMax = tempSp.TssMax;
+                FireTimeSum = tempSp.FireTimeSum;
+                TimeTest = tempSp.TimeTest;
+
+                foreach (var log in tempSp.RecList_All)
+                {
+                   TestRec rec = log.Copy();
+                    rec.RecTime = timeStart;
+                    RecList_All.Add(rec);
+                }
+
+                foreach (var log in tempSp.RecList_Stb)
+                {
+                    TestRec rec = log.Copy();
+                    rec.RecTime = timeStart;
+                    RecList_Stb.Add(rec);
+                }
+
+                foreach (var log in tempSp.RecList_Test)
+                {
+                    TestRec rec = log.Copy();
+                    rec.RecTime = timeStart;
+                    RecList_Test.Add(rec);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.ToString());
+            }
         }
 
         #endregion
@@ -995,6 +1094,8 @@ namespace BRX.Model.Exp
             }
         }
 
+
+
         /// <summary>
         /// 有火焰标志
         /// </summary>
@@ -1010,6 +1111,49 @@ namespace BRX.Model.Exp
                 _isFired = value;
                 RaisePropertyChanged(() => IsFired);
             }
+        }
+
+
+
+        /// <summary>
+        /// 获取一个复制的试验记录
+        /// </summary>
+        /// <returns></returns>
+        public TestRec Copy()
+        {
+            TestRec tempRec = new TestRec();
+            tempRec.IsRecorded = IsRecorded;
+            tempRec.No = No;
+            tempRec.RecTime = RecTime;
+            tempRec.Stage = Stage;
+            tempRec.T1 = T1;
+            tempRec.T2 = T2;
+            tempRec.Tsc = Tsc;
+            tempRec.Tss = Tss;
+            tempRec.Vo = Vo;
+            tempRec.IsFired = IsFired;
+
+            return tempRec;
+        }
+
+
+
+        /// <summary>
+        /// 粘贴试验记录
+        /// </summary>
+        /// <returns></returns>
+        public void Past(TestRec recSource)
+        {
+            IsRecorded = recSource.IsRecorded;
+            No = recSource. No;
+            RecTime = recSource.RecTime;
+            Stage = recSource.Stage;
+            T1 = recSource.T1;
+            T2 = recSource.T2;
+            Tsc = recSource.Tsc;
+            Tss = recSource.Tss;
+            Vo = recSource.Vo;
+            IsFired = recSource.IsFired;
         }
     }
 }

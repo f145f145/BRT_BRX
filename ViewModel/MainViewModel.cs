@@ -273,46 +273,6 @@ namespace BRX.ViewModel
         #endregion
 
 
-        #region 试验数据学习
-
-        /// <summary>
-        /// 数据浏览用试验
-        /// </summary>
-        private ExpModel_Test _expForView = new ExpModel_Test();
-        /// <summary>
-        /// 数据浏览用试验
-        /// </summary>
-        public ExpModel_Test ExpForView
-        {
-            get { return _expForView; }
-            set
-            {
-                _expForView = value;
-                RaisePropertyChanged(() => ExpForView);
-            }
-        }
-
-        /// <summary>
-        /// 复制的试样
-        /// </summary>
-        private ExpModel_Sp _spForCopy = new ExpModel_Sp();
-        /// <summary>
-        /// 复制的试样
-        /// </summary>
-        public ExpModel_Sp SpForCopy
-        {
-            get { return _spForCopy; }
-            set
-            {
-                _spForCopy = value;
-                RaisePropertyChanged(() => SpForCopy);
-            }
-        }
-
-
-        #endregion
-
-
         #region 检测试验管理相关属性
 
         /// <summary>
@@ -2642,10 +2602,167 @@ namespace BRX.ViewModel
         #endregion
 
 
-        #region 试验数据学习
+        #region 试验数据复制
 
 
+        /// <summary>
+        /// 复制的试样
+        /// </summary>
+        private ExpModel_Sp _spForCopy = new ExpModel_Sp();
+        /// <summary>
+        /// 复制的试样
+        /// </summary>
+        public ExpModel_Sp SpForCopy
+        {
+            get { return _spForCopy; }
+            set
+            {
+                _spForCopy = value;
+                RaisePropertyChanged(() => SpForCopy);
+            }
+        }
 
+
+        /// <summary>
+        /// 复制数据指令
+        /// </summary>
+        private RelayCommand<String> _copyDataCommand;
+        /// <summary>
+        /// 复制数据指令
+        /// </summary>
+        public RelayCommand<String> CopyDataCommand
+        {
+            get
+            {
+                if (_copyDataCommand == null)
+                    _copyDataCommand = new RelayCommand<String>((p) => CopyDataCommandCMD(p));
+                return _copyDataCommand;
+
+            }
+            set { _copyDataCommand = value; }
+        }
+
+
+        /// <summary>
+        /// 按钮指令回调。复制数据
+        /// </summary>
+        /// <param name="num">按钮编号</param>
+        private void CopyDataCommandCMD(String param)
+        {
+            try
+            {
+                MessageBoxResult msgBoxResult = MessageBox.Show("需要复制当前试样数据吗?", "提示", MessageBoxButton.YesNo);
+                if (msgBoxResult == MessageBoxResult.No)
+                    return;
+
+                ExpModel_Sp tempSp=new ExpModel_Sp();
+                int tempNO = 0;
+                switch (param)
+                {
+                    case "Copy01":
+                        tempSp=ExpBRXDQ.SpList[0].Copy();
+                        tempNO = 1;
+                    break;
+                    case "Copy02":
+                        tempSp = ExpBRXDQ.SpList[1].Copy() ;
+                        tempNO = 2;
+                        break;
+                    case "Copy03":
+                        tempSp = ExpBRXDQ.SpList[2].Copy();
+                        tempNO = 3;
+                        break;
+                    case "Copy04":
+                        tempSp = ExpBRXDQ.SpList[3].Copy();
+                        tempNO = 4;
+                        break;
+                    case "Copy05":
+                        tempSp = ExpBRXDQ.SpList[4].Copy();
+                        tempNO = 5;
+                        break;
+                }
+
+                if ((!tempSp.IsCompleted) || (tempSp.RecList_All.Count <= 0))
+                {
+                    MessageBox.Show(tempNO + "号试样的检测尚未完成，数据不能被复制！");
+                    return;
+                }
+
+                SpForCopy = tempSp;
+                Dev.SpNO_Source = tempNO;
+                Dev.ExpNo_Source = ExpBRXDQ.ExpNO.Clone().ToString() ;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.ToString());
+            }
+        }
+
+
+        /// <summary>
+        /// 粘贴数据指令
+        /// </summary>
+        private RelayCommand<String> _pastDataCommand;
+        /// <summary>
+        /// 粘贴数据指令
+        /// </summary>
+        public RelayCommand<String> PastDataCommand
+        {
+            get
+            {
+                if (_pastDataCommand == null)
+                    _pastDataCommand = new RelayCommand<String>((p) => PastDataCommandCMD(p));
+                return _pastDataCommand;
+
+            }
+            set { _pastDataCommand = value; }
+        }
+
+        /// <summary>
+        /// 按钮指令回调。复制数据
+        /// </summary>
+        /// <param name="num">按钮编号</param>
+        private void PastDataCommandCMD(String param)
+        {
+            try
+            {
+                MessageBoxResult msgBoxResult = MessageBox.Show("确定要覆盖当前试样的检测数据吗?", "提示", MessageBoxButton.YesNo);
+                if (msgBoxResult == MessageBoxResult.No)
+                    return;
+
+                MessageBoxResult msgBoxResult2 = MessageBox.Show("粘贴数据前，请先设置好试样的测试开始时间，是否继续粘贴数据？", "提示", MessageBoxButton.YesNo);
+                if (msgBoxResult2 == MessageBoxResult.No)
+                    return;
+
+                switch (param)
+                {
+                    case "Past01":
+                        ExpBRXDQ.SpList[0].Past(SpForCopy,Dev.TestTimeDest);
+                        Dev.SpNO_Dest = 1;
+                        break;
+                    case "Past02":
+                        ExpBRXDQ.SpList[1].Past(SpForCopy, Dev.TestTimeDest);
+                        Dev.SpNO_Dest = 2;
+                        break;
+                    case "Past03":
+                         ExpBRXDQ.SpList[2].Past(SpForCopy, Dev.TestTimeDest);
+                        Dev.SpNO_Dest = 3;
+                        break;
+                    case "Past04":
+                        ExpBRXDQ.SpList[3].Past(SpForCopy, Dev.TestTimeDest);
+                        Dev.SpNO_Dest = 4;
+                        break;
+                    case "Past05":
+                        ExpBRXDQ.SpList[4].Past(SpForCopy, Dev.TestTimeDest);
+                        Dev.SpNO_Dest = 5;
+                        break;
+                }
+                Dev.ExpNo_Dest = ExpBRXDQ.ExpNO.Clone().ToString() ;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.ToString());
+            }
+        }
 
         #endregion
 
@@ -2689,6 +2806,7 @@ namespace BRX.ViewModel
 
         public void Task_Completed(object sender, EventArgs e)
         {
+
         }
 
 
@@ -2698,7 +2816,6 @@ namespace BRX.ViewModel
 
             if (Dev != null) Messenger.Default.Unregister(Dev);
             ExpBRXDQ?.Cleanup();
-            ExpForView?.Cleanup();
             SpForCopy?.Cleanup();
             WallCalDQ?.Cleanup();
             CenterCalDQ?.Cleanup();

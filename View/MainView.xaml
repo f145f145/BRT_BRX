@@ -943,7 +943,7 @@
                                                     <TextBlock Text="复制数据" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" FontSize="18" FontWeight="ExtraBold" Style="{StaticResource TextBlock2}" HorizontalAlignment="Left"/>
                                                     <TextBlock Text="复制前请确认该试样数据完整!" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" FontSize="18" FontWeight="ExtraBold" Foreground="OrangeRed" Style="{StaticResource TextBlock2}" HorizontalAlignment="Right"/>
 
-                                                    <Button Content="复制本试样数据" Command="{Binding MainWinCommand}" CommandParameter="3301" Grid.Row="1" Grid.Column ="0" Grid.ColumnSpan="2" Width="150" Height="50"/>
+                                                    <Button Content="复制本试样数据" Command="{Binding CopyDataCommand}" CommandParameter="Copy01" Grid.Row="1" Grid.Column ="0" Grid.ColumnSpan="2" Width="150" Height="50"/>
 
                                                     <TextBlock Text="复制试验：" Grid.Row="2" Grid.Column="0"  Style="{StaticResource TextBlock2}"/>
                                                     <TextBlock Text="复制试样：" Grid.Row="3" Grid.Column="0"  Style="{StaticResource TextBlock2}"/>
@@ -966,9 +966,9 @@
                                                     </Grid.ColumnDefinitions>
                                                     <TextBlock Text="粘贴数据" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" FontSize="18" FontWeight="ExtraBold" Style="{StaticResource TextBlock2}" HorizontalAlignment="Left"/>
 
-                                                    <Button Content="粘贴数据至本试样" Command="{Binding MainWinCommand}" CommandParameter="3301" Grid.Row="0" Grid.Column ="1" Width="150" Height="50"/>
+                                                    <Button Content="粘贴数据至本试样" Command="{Binding PastDataCommand}" CommandParameter="Past01" Grid.Row="0" Grid.Column ="1" Width="150" Height="50"/>
 
-                                                    <Button Content="保存数据" Command="{Binding MainWinCommand}" CommandParameter="3301" Grid.Row="0" Grid.Column ="3" Width="80" Height="50"/>
+                                                    <Button Content="保存数据" Command="{Binding PastDataCommand}" CommandParameter="Save01" Grid.Row="0" Grid.Column ="3" Width="80" Height="50"/>
                                                     
                                                     <TextBlock Text="目标试验：" Grid.Row="1" Grid.Column="0"  Style="{StaticResource TextBlock2}"/>
                                                     <TextBlock Text="目标试样：" Grid.Row="2" Grid.Column="0"  Style="{StaticResource TextBlock2}"/>
@@ -1134,6 +1134,66 @@
                                             </Border>
                                         </Grid>
                                     </TabItem>
+                                    <TabItem Header="●数据处理  " IsEnabled="True" mah:HeaderedControlHelper.HeaderFontSize="16">
+                                        <Grid >
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="*"/>
+                                                <RowDefinition Height="*"/>
+                                            </Grid.RowDefinitions>
+                                            <Border Grid.Row="0" BorderBrush="Black" BorderThickness="1" CornerRadius="5"  Margin="5" Padding="0" Background="LightBlue" Visibility="{Binding Dev.PermitCopyData, Converter={StaticResource BVNotConverter}}">
+                                                <Grid >
+                                                    <Grid.RowDefinitions>
+                                                        <RowDefinition Height="40"/>
+                                                        <RowDefinition Height="*"/>
+                                                        <RowDefinition Height="*"/>
+                                                        <RowDefinition Height="*"/>
+                                                    </Grid.RowDefinitions>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="auto"/>
+                                                        <ColumnDefinition Width="*"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Text="复制数据" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" FontSize="18" FontWeight="ExtraBold" Style="{StaticResource TextBlock2}" HorizontalAlignment="Left"/>
+                                                    <TextBlock Text="复制前请确认该试样数据完整!" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" FontSize="18" FontWeight="ExtraBold" Foreground="OrangeRed" Style="{StaticResource TextBlock2}" HorizontalAlignment="Right"/>
+
+                                                    <Button Content="复制本试样数据" Command="{Binding CopyDataCommand}" CommandParameter="Copy02" Grid.Row="1" Grid.Column ="0" Grid.ColumnSpan="2" Width="150" Height="50"/>
+
+                                                    <TextBlock Text="复制试验：" Grid.Row="2" Grid.Column="0"  Style="{StaticResource TextBlock2}"/>
+                                                    <TextBlock Text="复制试样：" Grid.Row="3" Grid.Column="0"  Style="{StaticResource TextBlock2}"/>
+                                                    <TextBox Text="{Binding Dev.ExpNo_Source, Mode=OneWay}" Grid.Row="2"  Grid.Column ="1" Width="auto" Height="40" IsReadOnly="True" HorizontalAlignment="Stretch"/>
+                                                    <TextBox Text="{Binding Dev.SpNO_Source, Mode=OneWay, StringFormat={}{0:0}}" Grid.Row="3"  Grid.Column ="1" Width="auto" Height="40" IsReadOnly="True" HorizontalAlignment="Stretch"/>
+                                                </Grid>
+                                            </Border>
+                                            <Border Grid.Row="1" BorderBrush="Black" BorderThickness="1" CornerRadius="5"  Margin="5" Padding="0" Background="LightBlue">
+                                                <Grid >
+                                                    <Grid.RowDefinitions>
+                                                        <RowDefinition Height="*"/>
+                                                        <RowDefinition Height="*"/>
+                                                        <RowDefinition Height="*"/>
+                                                        <RowDefinition Height="*"/>
+                                                    </Grid.RowDefinitions>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="auto"/>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="*"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Text="粘贴数据" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" FontSize="18" FontWeight="ExtraBold" Style="{StaticResource TextBlock2}" HorizontalAlignment="Left"/>
+
+                                                    <Button Content="粘贴数据至本试样" Command="{Binding PastDataCommand}" CommandParameter="Past02" Grid.Row="0" Grid.Column ="1" Width="150" Height="50"/>
+
+                                                    <Button Content="保存数据" Command="{Binding PastDataCommand}" CommandParameter="Save02" Grid.Row="0" Grid.Column ="3" Width="80" Height="50"/>
+
+                                                    <TextBlock Text="目标试验：" Grid.Row="1" Grid.Column="0"  Style="{StaticResource TextBlock2}"/>
+                                                    <TextBlock Text="目标试样：" Grid.Row="2" Grid.Column="0"  Style="{StaticResource TextBlock2}"/>
+                                                    <TextBox Text="{Binding Dev.ExpNo_Dest, Mode=OneWay}" Grid.Row="1"  Grid.Column ="1" Grid.ColumnSpan="2" Width="auto" Height="40" IsReadOnly="True" HorizontalAlignment="Stretch"/>
+                                                    <TextBox Text="{Binding Dev.SpNO_Dest, Mode=OneWay, StringFormat={}{0:0}}" Grid.Row="2"  Grid.Column ="1" Grid.ColumnSpan="2" Width="auto" Height="40" IsReadOnly="True" HorizontalAlignment="Stretch"/>
+
+                                                    <TextBlock Text="试验开始时间：" Grid.Row="3"  Style="{StaticResource TextBlock2}"/>
+                                                    <mah:DateTimePicker SelectedDateTime="{Binding Dev.TestTimeDest, Mode=TwoWay}" Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="2" VerticalContentAlignment="Center" Height="40" Width="auto" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" FontSize ="18" Margin="5"/>
+                                                </Grid>
+                                            </Border>
+
+                                        </Grid>
+                                    </TabItem>
                                 </TabControl>
                             </Grid>
                         </TabItem>
@@ -1284,6 +1344,66 @@
                                                     <d3:CursorCoordinateGraph  Name="CrossWS32" AutoHide="True" />
                                                 </d3:ChartPlotter>
                                             </Border>
+                                        </Grid>
+                                    </TabItem>
+                                    <TabItem Header="●数据处理  " IsEnabled="True" mah:HeaderedControlHelper.HeaderFontSize="16">
+                                        <Grid >
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="*"/>
+                                                <RowDefinition Height="*"/>
+                                            </Grid.RowDefinitions>
+                                            <Border Grid.Row="0" BorderBrush="Black" BorderThickness="1" CornerRadius="5"  Margin="5" Padding="0" Background="SkyBlue" Visibility="{Binding Dev.PermitCopyData, Converter={StaticResource BVNotConverter}}">
+                                                <Grid >
+                                                    <Grid.RowDefinitions>
+                                                        <RowDefinition Height="40"/>
+                                                        <RowDefinition Height="*"/>
+                                                        <RowDefinition Height="*"/>
+                                                        <RowDefinition Height="*"/>
+                                                    </Grid.RowDefinitions>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="auto"/>
+                                                        <ColumnDefinition Width="*"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Text="复制数据" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" FontSize="18" FontWeight="ExtraBold" Style="{StaticResource TextBlock2}" HorizontalAlignment="Left"/>
+                                                    <TextBlock Text="复制前请确认该试样数据完整!" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" FontSize="18" FontWeight="ExtraBold" Foreground="OrangeRed" Style="{StaticResource TextBlock2}" HorizontalAlignment="Right"/>
+
+                                                    <Button Content="复制本试样数据" Command="{Binding CopyDataCommand}" CommandParameter="Copy03" Grid.Row="1" Grid.Column ="0" Grid.ColumnSpan="2" Width="150" Height="50"/>
+
+                                                    <TextBlock Text="复制试验：" Grid.Row="2" Grid.Column="0"  Style="{StaticResource TextBlock2}"/>
+                                                    <TextBlock Text="复制试样：" Grid.Row="3" Grid.Column="0"  Style="{StaticResource TextBlock2}"/>
+                                                    <TextBox Text="{Binding Dev.ExpNo_Source, Mode=OneWay}" Grid.Row="2"  Grid.Column ="1" Width="auto" Height="40" IsReadOnly="True" HorizontalAlignment="Stretch"/>
+                                                    <TextBox Text="{Binding Dev.SpNO_Source, Mode=OneWay, StringFormat={}{0:0}}" Grid.Row="3"  Grid.Column ="1" Width="auto" Height="40" IsReadOnly="True" HorizontalAlignment="Stretch"/>
+                                                </Grid>
+                                            </Border>
+                                            <Border Grid.Row="1" BorderBrush="Black" BorderThickness="1" CornerRadius="5"  Margin="5" Padding="0" Background="SkyBlue">
+                                                <Grid >
+                                                    <Grid.RowDefinitions>
+                                                        <RowDefinition Height="*"/>
+                                                        <RowDefinition Height="*"/>
+                                                        <RowDefinition Height="*"/>
+                                                        <RowDefinition Height="*"/>
+                                                    </Grid.RowDefinitions>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="auto"/>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="*"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Text="粘贴数据" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" FontSize="18" FontWeight="ExtraBold" Style="{StaticResource TextBlock2}" HorizontalAlignment="Left"/>
+
+                                                    <Button Content="粘贴数据至本试样" Command="{Binding PastDataCommand}" CommandParameter="Past03" Grid.Row="0" Grid.Column ="1" Width="150" Height="50"/>
+
+                                                    <Button Content="保存数据" Command="{Binding PastDataCommand}" CommandParameter="Save03" Grid.Row="0" Grid.Column ="3" Width="80" Height="50"/>
+
+                                                    <TextBlock Text="目标试验：" Grid.Row="1" Grid.Column="0"  Style="{StaticResource TextBlock2}"/>
+                                                    <TextBlock Text="目标试样：" Grid.Row="2" Grid.Column="0"  Style="{StaticResource TextBlock2}"/>
+                                                    <TextBox Text="{Binding Dev.ExpNo_Dest, Mode=OneWay}" Grid.Row="1"  Grid.Column ="1" Grid.ColumnSpan="2" Width="auto" Height="40" IsReadOnly="True" HorizontalAlignment="Stretch"/>
+                                                    <TextBox Text="{Binding Dev.SpNO_Dest, Mode=OneWay, StringFormat={}{0:0}}" Grid.Row="2"  Grid.Column ="1" Grid.ColumnSpan="2" Width="auto" Height="40" IsReadOnly="True" HorizontalAlignment="Stretch"/>
+
+                                                    <TextBlock Text="试验开始时间：" Grid.Row="3"  Style="{StaticResource TextBlock2}"/>
+                                                    <mah:DateTimePicker SelectedDateTime="{Binding Dev.TestTimeDest, Mode=TwoWay}" Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="2" VerticalContentAlignment="Center" Height="40" Width="auto" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" FontSize ="18" Margin="5"/>
+                                                </Grid>
+                                            </Border>
+
                                         </Grid>
                                     </TabItem>
                                 </TabControl>
@@ -1438,6 +1558,66 @@
                                             </Border>
                                         </Grid>
                                     </TabItem>
+                                    <TabItem Header="●数据处理  " IsEnabled="True" mah:HeaderedControlHelper.HeaderFontSize="16">
+                                        <Grid >
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="*"/>
+                                                <RowDefinition Height="*"/>
+                                            </Grid.RowDefinitions>
+                                            <Border Grid.Row="0" BorderBrush="Black" BorderThickness="1" CornerRadius="5"  Margin="5" Padding="0" Background="LightSkyBlue" Visibility="{Binding Dev.PermitCopyData, Converter={StaticResource BVNotConverter}}">
+                                                <Grid >
+                                                    <Grid.RowDefinitions>
+                                                        <RowDefinition Height="40"/>
+                                                        <RowDefinition Height="*"/>
+                                                        <RowDefinition Height="*"/>
+                                                        <RowDefinition Height="*"/>
+                                                    </Grid.RowDefinitions>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="auto"/>
+                                                        <ColumnDefinition Width="*"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Text="复制数据" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" FontSize="18" FontWeight="ExtraBold" Style="{StaticResource TextBlock2}" HorizontalAlignment="Left"/>
+                                                    <TextBlock Text="复制前请确认该试样数据完整!" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" FontSize="18" FontWeight="ExtraBold" Foreground="OrangeRed" Style="{StaticResource TextBlock2}" HorizontalAlignment="Right"/>
+
+                                                    <Button Content="复制本试样数据" Command="{Binding CopyDataCommand}" CommandParameter="Copy04" Grid.Row="1" Grid.Column ="0" Grid.ColumnSpan="2" Width="150" Height="50"/>
+
+                                                    <TextBlock Text="复制试验：" Grid.Row="2" Grid.Column="0"  Style="{StaticResource TextBlock2}"/>
+                                                    <TextBlock Text="复制试样：" Grid.Row="3" Grid.Column="0"  Style="{StaticResource TextBlock2}"/>
+                                                    <TextBox Text="{Binding Dev.ExpNo_Source, Mode=OneWay}" Grid.Row="2"  Grid.Column ="1" Width="auto" Height="40" IsReadOnly="True" HorizontalAlignment="Stretch"/>
+                                                    <TextBox Text="{Binding Dev.SpNO_Source, Mode=OneWay, StringFormat={}{0:0}}" Grid.Row="3"  Grid.Column ="1" Width="auto" Height="40" IsReadOnly="True" HorizontalAlignment="Stretch"/>
+                                                </Grid>
+                                            </Border>
+                                            <Border Grid.Row="1" BorderBrush="Black" BorderThickness="1" CornerRadius="5"  Margin="5" Padding="0" Background="LightSkyBlue">
+                                                <Grid >
+                                                    <Grid.RowDefinitions>
+                                                        <RowDefinition Height="*"/>
+                                                        <RowDefinition Height="*"/>
+                                                        <RowDefinition Height="*"/>
+                                                        <RowDefinition Height="*"/>
+                                                    </Grid.RowDefinitions>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="auto"/>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="*"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Text="粘贴数据" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" FontSize="18" FontWeight="ExtraBold" Style="{StaticResource TextBlock2}" HorizontalAlignment="Left"/>
+
+                                                    <Button Content="粘贴数据至本试样" Command="{Binding PastDataCommand}" CommandParameter="Past04" Grid.Row="0" Grid.Column ="1" Width="150" Height="50"/>
+
+                                                    <Button Content="保存数据" Command="{Binding PastDataCommand}" CommandParameter="Save04" Grid.Row="0" Grid.Column ="3" Width="80" Height="50"/>
+
+                                                    <TextBlock Text="目标试验：" Grid.Row="1" Grid.Column="0"  Style="{StaticResource TextBlock2}"/>
+                                                    <TextBlock Text="目标试样：" Grid.Row="2" Grid.Column="0"  Style="{StaticResource TextBlock2}"/>
+                                                    <TextBox Text="{Binding Dev.ExpNo_Dest, Mode=OneWay}" Grid.Row="1"  Grid.Column ="1" Grid.ColumnSpan="2" Width="auto" Height="40" IsReadOnly="True" HorizontalAlignment="Stretch"/>
+                                                    <TextBox Text="{Binding Dev.SpNO_Dest, Mode=OneWay, StringFormat={}{0:0}}" Grid.Row="2"  Grid.Column ="1" Grid.ColumnSpan="2" Width="auto" Height="40" IsReadOnly="True" HorizontalAlignment="Stretch"/>
+
+                                                    <TextBlock Text="试验开始时间：" Grid.Row="3"  Style="{StaticResource TextBlock2}"/>
+                                                    <mah:DateTimePicker SelectedDateTime="{Binding Dev.TestTimeDest, Mode=TwoWay}" Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="2" VerticalContentAlignment="Center" Height="40" Width="auto" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" FontSize ="18" Margin="5"/>
+                                                </Grid>
+                                            </Border>
+
+                                        </Grid>
+                                    </TabItem>
                                 </TabControl>
                             </Grid>
                         </TabItem>
@@ -1589,6 +1769,66 @@
                                                     <d3:CursorCoordinateGraph  Name="CrossWS52" AutoHide="True" />
                                                 </d3:ChartPlotter>
                                             </Border>
+                                        </Grid>
+                                    </TabItem>
+                                    <TabItem Header="●数据处理  " IsEnabled="True" mah:HeaderedControlHelper.HeaderFontSize="16">
+                                        <Grid >
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="*"/>
+                                                <RowDefinition Height="*"/>
+                                            </Grid.RowDefinitions>
+                                            <Border Grid.Row="0" BorderBrush="Black" BorderThickness="1" CornerRadius="5"  Margin="5" Padding="0" Background="DeepSkyBlue" Visibility="{Binding Dev.PermitCopyData, Converter={StaticResource BVNotConverter}}">
+                                                <Grid >
+                                                    <Grid.RowDefinitions>
+                                                        <RowDefinition Height="40"/>
+                                                        <RowDefinition Height="*"/>
+                                                        <RowDefinition Height="*"/>
+                                                        <RowDefinition Height="*"/>
+                                                    </Grid.RowDefinitions>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="auto"/>
+                                                        <ColumnDefinition Width="*"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Text="复制数据" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" FontSize="18" FontWeight="ExtraBold" Style="{StaticResource TextBlock2}" HorizontalAlignment="Left"/>
+                                                    <TextBlock Text="复制前请确认该试样数据完整!" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" FontSize="18" FontWeight="ExtraBold" Foreground="OrangeRed" Style="{StaticResource TextBlock2}" HorizontalAlignment="Right"/>
+
+                                                    <Button Content="复制本试样数据" Command="{Binding CopyDataCommand}" CommandParameter="Copy05" Grid.Row="1" Grid.Column ="0" Grid.ColumnSpan="2" Width="150" Height="50"/>
+
+                                                    <TextBlock Text="复制试验：" Grid.Row="2" Grid.Column="0"  Style="{StaticResource TextBlock2}"/>
+                                                    <TextBlock Text="复制试样：" Grid.Row="3" Grid.Column="0"  Style="{StaticResource TextBlock2}"/>
+                                                    <TextBox Text="{Binding Dev.ExpNo_Source, Mode=OneWay}" Grid.Row="2"  Grid.Column ="1" Width="auto" Height="40" IsReadOnly="True" HorizontalAlignment="Stretch"/>
+                                                    <TextBox Text="{Binding Dev.SpNO_Source, Mode=OneWay, StringFormat={}{0:0}}" Grid.Row="3"  Grid.Column ="1" Width="auto" Height="40" IsReadOnly="True" HorizontalAlignment="Stretch"/>
+                                                </Grid>
+                                            </Border>
+                                            <Border Grid.Row="1" BorderBrush="Black" BorderThickness="1" CornerRadius="5"  Margin="5" Padding="0" Background="DeepSkyBlue">
+                                                <Grid >
+                                                    <Grid.RowDefinitions>
+                                                        <RowDefinition Height="*"/>
+                                                        <RowDefinition Height="*"/>
+                                                        <RowDefinition Height="*"/>
+                                                        <RowDefinition Height="*"/>
+                                                    </Grid.RowDefinitions>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="auto"/>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="*"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Text="粘贴数据" Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" FontSize="18" FontWeight="ExtraBold" Style="{StaticResource TextBlock2}" HorizontalAlignment="Left"/>
+
+                                                    <Button Content="粘贴数据至本试样" Command="{Binding PastDataCommand}" CommandParameter="Past05" Grid.Row="0" Grid.Column ="1" Width="150" Height="50"/>
+
+                                                    <Button Content="保存数据" Command="{Binding PastDataCommand}" CommandParameter="Save05" Grid.Row="0" Grid.Column ="3" Width="80" Height="50"/>
+
+                                                    <TextBlock Text="目标试验：" Grid.Row="1" Grid.Column="0"  Style="{StaticResource TextBlock2}"/>
+                                                    <TextBlock Text="目标试样：" Grid.Row="2" Grid.Column="0"  Style="{StaticResource TextBlock2}"/>
+                                                    <TextBox Text="{Binding Dev.ExpNo_Dest, Mode=OneWay}" Grid.Row="1"  Grid.Column ="1" Grid.ColumnSpan="2" Width="auto" Height="40" IsReadOnly="True" HorizontalAlignment="Stretch"/>
+                                                    <TextBox Text="{Binding Dev.SpNO_Dest, Mode=OneWay, StringFormat={}{0:0}}" Grid.Row="2"  Grid.Column ="1" Grid.ColumnSpan="2" Width="auto" Height="40" IsReadOnly="True" HorizontalAlignment="Stretch"/>
+
+                                                    <TextBlock Text="试验开始时间：" Grid.Row="3"  Style="{StaticResource TextBlock2}"/>
+                                                    <mah:DateTimePicker SelectedDateTime="{Binding Dev.TestTimeDest, Mode=TwoWay}" Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="2" VerticalContentAlignment="Center" Height="40" Width="auto" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" FontSize ="18" Margin="5"/>
+                                                </Grid>
+                                            </Border>
+
                                         </Grid>
                                     </TabItem>
                                 </TabControl>

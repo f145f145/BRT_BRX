@@ -1,7 +1,16 @@
 {
   "Version": 1,
   "WorkspaceRootPath": "D:\\Code\\BRT\\BRT_BRX\\",
-  "Documents": [],
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{4E07EF0A-EBAF-4786-8AC8-D89DBC24CBE0}|\u5EFA\u7B51\u6750\u6599\u4E0D\u71C3\u6027\u6D4B\u8BD5\u4EEA.csproj|d:\\code\\brt\\brt_brx\\model\\exp\\expmodel_sp.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4E07EF0A-EBAF-4786-8AC8-D89DBC24CBE0}|\u5EFA\u7B51\u6750\u6599\u4E0D\u71C3\u6027\u6D4B\u8BD5\u4EEA.csproj|solutionrelative:model\\exp\\expmodel_sp.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4E07EF0A-EBAF-4786-8AC8-D89DBC24CBE0}|\u5EFA\u7B51\u6750\u6599\u4E0D\u71C3\u6027\u6D4B\u8BD5\u4EEA.csproj|d:\\code\\brt\\brt_brx\\viewmodel\\mainviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4E07EF0A-EBAF-4786-8AC8-D89DBC24CBE0}|\u5EFA\u7B51\u6750\u6599\u4E0D\u71C3\u6027\u6D4B\u8BD5\u4EEA.csproj|solutionrelative:viewmodel\\mainviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
   "DocumentGroupContainers": [
     {
       "Orientation": 0,
@@ -38,6 +47,53 @@
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{2cd8354c-20ab-4663-8ed3-3630226628f0}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "FloatingWindowState": {
+        "Id": "6e861d7f-f673-478b-8047-251b033215ef",
+        "Display": 0,
+        "X": 85,
+        "Y": 109,
+        "Width": 1349,
+        "Height": 765,
+        "WindowState": 2
+      },
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "ExpModel_Sp.cs",
+              "DocumentMoniker": "D:\\Code\\BRT\\BRT_BRX\\Model\\Exp\\ExpModel_Sp.cs",
+              "RelativeDocumentMoniker": "Model\\Exp\\ExpModel_Sp.cs",
+              "ToolTip": "D:\\Code\\BRT\\BRT_BRX\\Model\\Exp\\ExpModel_Sp.cs",
+              "RelativeToolTip": "Model\\Exp\\ExpModel_Sp.cs",
+              "ViewState": "AgIAAGUDAAAAAAAAAAAYwC0DAAAgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T01:04:59.22Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "MainViewModel.cs",
+              "DocumentMoniker": "D:\\Code\\BRT\\BRT_BRX\\ViewModel\\MainViewModel.cs",
+              "RelativeDocumentMoniker": "ViewModel\\MainViewModel.cs",
+              "ToolTip": "D:\\Code\\BRT\\BRT_BRX\\ViewModel\\MainViewModel.cs",
+              "RelativeToolTip": "ViewModel\\MainViewModel.cs",
+              "ViewState": "AgIAAKMKAAAAAAAAAAA5wL4KAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T00:56:25.542Z",
+              "EditorCaption": ""
             }
           ]
         }
